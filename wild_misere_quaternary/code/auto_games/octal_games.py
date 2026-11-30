@@ -1,0 +1,493 @@
+"""
+auto_games.octal_games：octal game 及其 partizan 版本。
+
+octal game 的局面用 ox-词表示：局面 = "x" + 若干 "o^h x"（每个堆 h >= 1）。
+空局面是 "x"；单堆 (h) 是 "x" + "o"*h + "x"；多个堆之间各用一个 x 分隔，
+两端也各有一个 x。例如 "x" 是空局面，"xox" 是单堆 (1,)，"xooox" 是单堆 (3,)，
+"xooxx" 等价于单堆 (2,)（末尾多余 x 被标准化消除）。
+
+编码 0.d1d2d3...（可写作 .d1d2d3...，即省略前导 0）中，第 i 位数字 d（0~7）
+表示"拿走 i 个 o"的移动方式，其二进制第 k 位为 1 表示拿走后剩余可以拆成 k 堆
+（k = 0 即整堆拿走）。partizan 版本用 L:R 分隔双方各自的编码。
+
+为了简化计算，局面被标准化为按序排列的正整数元组（partizan 版本为 (标签, 元组)）。
+"""
+from FA import *
+
+from auto_games import OUTCOME, auto_game, mex, sg_str
+
+
+# ==================== 编码解析 ====================
+
+D_TO_HEAPNUMS = {'0': [], '1': [0], '2': [1], '3': [0, 1],
+                 '4': [2], '5': [0, 2], '6': [1, 2], '7': [0, 1, 2],
+                 '8': [3], '9': [0, 3], 'a': [1, 3], 'b': [0, 1, 3],
+                 'c': [2, 3], 'd': [0, 2, 3], 'e': [1, 2, 3], 'f': [0, 1, 2, 3]}
+"""各位编码对应的可行的分成的堆数。"""
+
+
+def get_next_heaps(heap: int, legal_tooks):
+    """以生成器形式给出对一个堆进行行动后得到的所有多重堆（升序元组）。"""
+    # 拿走 took=heap 个子，无剩余
+    if heap in legal_tooks[0]:
+        yield ()
+
+    # 拿走 took 个子，剩余不拆分
+    for took in legal_tooks[1]:
+        if heap > took:
+            yield (heap - took,)
+
+    # 拿走 took 个子，剩余分成两堆
+    for took in legal_tooks[2]:
+        if heap > took + 1:
+            left12 = heap - took
+            for left1 in range(1, left12 // 2 + 1):
+                yield (left1, left12 - left1)
+
+    # 拿走 took 个子，剩余分成三堆
+    for took in legal_tooks[3]:
+        if heap > took + 1:
+            left123 = heap - took
+            for left1 in range(1, left123 // 3 + 1):
+                left23 = left123 - left1
+                for left2 in range(left1, left23 // 2 + 1):
+                    yield (left1, left2, left23 - left2)
+
+
+def enum_multiheap(max_size, heap_num=None, min_heap=1, max_heap=None):
+    """枚举局面（降序排列的正整数元组）。
+
+    heap_num 为 int 时枚举恰好含 heap_num 个堆的元组；为 None 时枚举所有堆数。
+    max_heap 为每个堆的大小上限（None 时即 max_size）。
+    """
+    cap = max_size if max_heap is None else min(max_size, max_heap)
+
+    if type(heap_num) is int:
+        if heap_num > cap:
+            return
+        if heap_num == 0:
+            yield ()
+        elif heap_num == 1:
+            for heap in range(min_heap, cap + 1):
+                yield (heap,)
+        else:
+            for ex_word in enum_multiheap(max_size, heap_num - 1, min_heap, max_heap):
+                for heap in range(min_heap, min(ex_word[-1], cap - sum(ex_word)) + 1):
+                    yield ex_word + (heap,)
+    else:
+        for l in (range(cap + 1) if heap_num is None else heap_num):
+            for word in enum_multiheap(max_size, l, min_heap, max_heap):
+                yield word
+
+
+class octal_game(auto_game):
+    """无偏 octal game（含 misère，通过 terminal_sg 控制）。"""
+
+    def __init__(self, code="0.106", terminal_sg=0, name=None, max_heap=None):
+        self.tags = [""]
+        """标签。无偏游戏只有一个空标签。"""
+
+        self.next_tag = {"": ""}
+        """每个标签行动后轮到的下一标签。"""
+
+        self.legal_tooks = {"": [set() for _ in range(4)]}
+        """记录博弈规则：{标签: [拆分堆数: {拿取子数}]}。"""
+
+        self.max_heap = max_heap
+        """各堆大小的上限；None 表示不限制。用于研究 misère 商随堆大小的增长。"""
+
+        super().__init__(charas=["x", "o"], terminal_sg=terminal_sg,
+                         name=(code if name is None else name))
+        self.renew_rule(code)
+
+    def renew_rule(self, code):
+        """根据编码更新游戏规则。"""
+        code = self._normalize_code(code)
+        self.code = code
+
+        d_list = [chara for chara in code if chara in D_TO_HEAPNUMS]
+        for took, d in enumerate(d_list):
+            for heap_num in D_TO_HEAPNUMS[d]:
+                self.legal_tooks[""][heap_num].add(took)
+
+    @staticmethod
+    def _normalize_code(code):
+        """把编码转为标准格式：小数点前为 0，末尾没有 0。"""
+        if code[:1] == ".":
+            code = "0" + code
+        while code[-1:] == "0":
+            code = code[:-1]
+        return code
+
+    # ==================== 描述 ====================
+
+    def describe(self):
+        if self.terminal_sg == 0:
+            game_name = f"octal game {self.code}"
+        elif self.terminal_sg == 1:
+            game_name = f"misere octal game {self.code}"
+        else:
+            game_name = f"{self.terminal_sg}-misere octal game {self.code}"
+
+        moves = []
+        for took in sorted(self.legal_tooks[""][0]):
+            moves.append(f"({took})->(0)")
+        for took in sorted(self.legal_tooks[""][1]):
+            moves.append(f"(h+{took})->(h)")
+        for took in sorted(self.legal_tooks[""][2]):
+            moves.append(f"(h+{took})->(h1,h2)")
+
+        return f"{game_name}: legal moves: {'; '.join(moves)}"
+
+    # ==================== 游戏规则 ====================
+
+    def _no_long_run_fa(self):
+        """拒绝含 o^{max_heap+1} 连续段的词（即每个堆大小 <= max_heap）。"""
+        K = self.max_heap
+        states = list(range(K + 2))
+        trans = {}
+        for i in range(K):
+            trans[(i, "x")] = {0}
+            trans[(i, "o")] = {i + 1}
+        trans[(K, "x")] = {0}
+        trans[(K, "o")] = {K + 1}       # 段长超过 K -> 死状态
+        trans[(K + 1, "x")] = {K + 1}
+        trans[(K + 1, "o")] = {K + 1}
+        return dfa(trans_map=trans, charas=["x", "o"], states=states,
+                   init_states={0}, final_states=set(range(K + 1)),
+                   name=f"no_run>{K}")
+
+    def get_positions_fa(self):
+        """合法局面：空局面 "x"，或 x (x|o)* x（与原程序一致）。
+
+        原程序里 "x" 与 "xx" 都标准化为空局面，故显式接受 "x"。
+        若设置了 max_heap，则进一步限制各堆大小不超过 max_heap。
+        """
+        x_ = nfa.words_acceptor("x", charas=list(self.charas))
+        any_ = nfa.words_acceptor(["x", "o"], charas=list(self.charas)) @ "*"
+        base = x_ | (x_ @ any_ @ x_)
+        if self.max_heap is None:
+            return base
+        return base & self._no_long_run_fa()
+
+    def to_rewrite(self, tags=None, reverse=False):
+        """把行动规则转换成 ox-词的重写（不考虑标签）。"""
+        if tags is None:
+            tags = self.tags
+        elif type(tags) is str:
+            tags = [tags]
+
+        rewrites = []
+        for tag in tags:
+            for took in self.legal_tooks[tag][0]:
+                rewrites.append((f"x{took * 'o'}x", "x"))
+            for took in self.legal_tooks[tag][1]:
+                rewrites.append((f"x{took * 'o'}o", "xo"))
+            for took in self.legal_tooks[tag][2]:
+                rewrites.append((f"o{took * 'o'}o", "oxo"))
+
+        if reverse:
+            rewrites = [(next_subword, subword) for (subword, next_subword) in rewrites]
+
+        return rewrites
+
+    def next_fa(self, fa):
+        """后继局面：无标签，直接按规则重写；限制堆大小时与论域求交。"""
+        result = fa.comp_rewrite(self.to_rewrite())
+        if self.max_heap is not None:
+            result = result & self.get_positions_fa()
+        return result
+
+    def prev_fa(self, fa):
+        """前驱局面：反向重写；限制堆大小时与论域求交（前驱可能超出堆上限）。"""
+        result = fa.comp_rewrite(self.to_rewrite(reverse=True))
+        if self.max_heap is not None:
+            result = result & self.get_positions_fa()
+        return result
+
+    # ==================== 标准化与 SG ====================
+
+    def is_legal_word(self, word):
+        if type(word) is tuple:
+            return True
+        return super().is_legal_word(word)
+
+    def standardize(self, word):
+        """把局面标准化为按序排列的正整数元组。
+
+        word 为 str 时是 ox-词（"x" 为空局面，其余形如 "x o^h1 x o^h2 ... x"）；
+        word 为 tuple 时是已标准化（或未排序）的堆元组。
+        """
+        if type(word) is str:
+            word = tuple(len(o) for o in word.split("x") if o)
+        return tuple(heap for heap in sorted(word) if heap > 0)
+
+    def standardize_prefix(self, prefix):
+        """把前缀标准化为规范 str（用于"显然等价"的快速归约）。
+
+        两个前缀等价当且仅当：末尾未闭合的 o 段长度相同，且其余 o 段
+        （含开头段，故可区分 "x" 开头与 "o" 开头）中大小 > 0 的多重集相同。
+        """
+        if "x" not in prefix:
+            return prefix
+
+        serie = [len(o) for o in prefix.split("x")]
+        tail = serie[-1]
+        closed = tuple(sorted(h for h in serie[:-1] if h > 0))
+        return f"{closed}|{tail}"
+
+    def seed_prefixes(self):
+        """合法局面以 x 开头；o 开头的词不可能合法。"""
+        return ["x"]
+
+    def enum_standard_suffixes(self, max_size):
+        """枚举用于测试前缀同余的标准后缀（原程序 enum_test_suffix 风格）。
+
+        后缀形如 "o^head x o^h1 x ... o^hk x"（multiheap 降序），数量为
+        整数拆分级，远小于全部后缀。限制堆大小时各堆与 head 也不超过上限。
+        """
+        seen = set()
+        for multiheap in enum_multiheap(max_size, min_heap=1, max_heap=self.max_heap):
+            head_upb = max_size - sum(multiheap) - len(multiheap)
+            if self.max_heap is not None:
+                head_upb = min(head_upb, self.max_heap)
+            for head in range(head_upb):
+                suffix = head * "o" + "x" + "x".join("o" * heap for heap in multiheap) + "x"
+                if suffix not in seen:
+                    seen.add(suffix)
+                    yield suffix
+
+    def get_next_words(self, word):
+        """word 为标准化后的堆元组；给出所有后继（未排序元组）。"""
+        for i, heap in enumerate(word):
+            for next_heaps in get_next_heaps(heap, self.legal_tooks[""]):
+                yield word[:i] + next_heaps + word[i + 1:]
+
+    def calcul_sg(self, word):
+        next_sg_set = {self.get_sg(next_word) for next_word in self.get_next_words(word)}
+        if not next_sg_set:
+            return self.terminal_sg
+        return mex(next_sg_set)
+
+    # ==================== 枚举 ====================
+
+    @staticmethod
+    def enum_games(return_indexes=True, reverse=False, form="0.xxx|4.xx", terminal_sg=0):
+        """枚举 octal game 的序号和编码。"""
+        if form == "0.xxx" or form == "0.xxx|4.xx":
+            index_upb = (8 ** 3 + 8 ** 2) if "4.xx" in form else (8 ** 3)
+
+            for index in (range(index_upb - 1, -1, -1) if reverse else range(index_upb)):
+                code = (f"0.{index // 64 % 8}{index // 8 % 8}{index % 8}"
+                        if index < 8 ** 3 else f"4.{index // 8 % 8}{index % 8}")
+
+                if return_indexes:
+                    yield (index % 8, index // 8), octal_game(code, terminal_sg)
+                else:
+                    yield octal_game(code, terminal_sg)
+        else:
+            raise NotImplementedError
+
+    @staticmethod
+    def enum_algper_games():
+        """枚举代数循环的 misère octal game 的序号和编码。"""
+        for code in ["0.145", "0.157", "0.175", "0.26", "0.355", "0.357",
+                     "0.516", "0.54", "0.724", "0.734"]:
+            yield octal_game(f"{code}", terminal_sg=1)
+
+    @staticmethod
+    def enum_wildquat_games():
+        """枚举 wild quaternary 游戏。"""
+        for code in ["0.3102", "0.3122", "0.3123", "0.3312"]:
+            yield octal_game(f"{code}", terminal_sg=1)
+
+
+class partizan_octal_game(octal_game):
+    """有偏 octal game。规则 L、R 的编码用 : 隔开。"""
+
+    def __init__(self, code, terminal_sg=0, name=None):
+        self.tags = ["L", "R"]
+        """标签，表示玩家及其对应的规则。"""
+
+        self.next_tag = {"L": "R", "R": "L"}
+        """每个标签行动后轮到的下一标签。"""
+
+        self.legal_tooks = {"L": [set() for _ in range(4)], "R": [set() for _ in range(4)]}
+        """{标签: [拆分堆数: {拿取子数}]}。"""
+
+        super(octal_game, self).__init__(charas=["L", "R", "x", "o"],
+                                         terminal_sg=terminal_sg,
+                                         name=(code if name is None else name))
+        self.renew_rule(code)
+
+        self.unmovable_heaps = self.get_unmovable_heaps()
+        """双方都无法移动的堆（从局面中略去）。"""
+
+    def renew_rule(self, code):
+        """根据编码更新游戏规则。"""
+        code_L, code_R = code.split(":")
+        code_dict = {"L": self._normalize_code(code_L), "R": self._normalize_code(code_R)}
+
+        for tag in self.tags:
+            d_list = [chara for chara in code_dict[tag] if chara in D_TO_HEAPNUMS]
+            for took, d in enumerate(d_list):
+                for heap_num in D_TO_HEAPNUMS[d]:
+                    self.legal_tooks[tag][heap_num].add(took)
+
+        self.code = f"{code_dict['L']}:{code_dict['R']}"
+
+    def get_unmovable_heaps(self):
+        """无法移动的堆。"""
+        unmovable_heaps = {"L": set(), "R": set()}
+        for tag in self.tags:
+            for heap in range(10):
+                if not list(self.get_next_words((tag, (heap,)))):
+                    unmovable_heaps[tag].add(heap)
+        return unmovable_heaps
+
+    # ==================== 描述 ====================
+
+    def describe(self):
+        if self.terminal_sg == 0:
+            game_name = f"partizan octal game {self.code}"
+        elif self.terminal_sg == 1:
+            game_name = f"partizan misere octal game {self.code}"
+        else:
+            game_name = f"partizan {self.terminal_sg}-misere octal game {self.code}"
+
+        parts = [game_name]
+        for tag in self.tags:
+            moves = []
+            for took in sorted(self.legal_tooks[tag][0]):
+                moves.append(f"({took})->(0)")
+            for took in sorted(self.legal_tooks[tag][1]):
+                moves.append(f"(h+{took})->(h)")
+            for took in sorted(self.legal_tooks[tag][2]):
+                moves.append(f"(h+{took})->(h1,h2)")
+            parts.append(f"{tag}: {'; '.join(moves)}")
+
+        return "  ".join(parts)
+
+    # ==================== 游戏规则 ====================
+
+    def get_positions_fa(self):
+        """合法局面：(L|R) x，或 (L|R) x (x|o)* x。"""
+        tag_ = nfa.words_acceptor(["L", "R"], charas=list(self.charas))
+        x_ = nfa.words_acceptor("x", charas=list(self.charas))
+        any_ = nfa.words_acceptor(["x", "o"], charas=list(self.charas)) @ "*"
+        return tag_ @ (x_ | (x_ @ any_ @ x_))
+
+    def next_fa(self, fa):
+        """后继：去掉标签、按该标签规则重写、加下一标签。"""
+        result = None
+        for tag in self.tags:
+            next_tag = self.next_tag[tag]
+            body = fa.left_quot([tag])
+            moved = body.comp_rewrite(self.to_rewrite([tag]))
+            tagged = nfa.words_acceptor([next_tag], charas=list(self.charas)) @ moved
+            result = tagged if result is None else (result | tagged)
+
+        if result is None:
+            result = nfa.words_acceptor([], charas=list(self.charas))
+        return result
+
+    def prev_fa(self, fa):
+        """前驱：反向重写并换标签。"""
+        result = None
+        for tag in self.tags:
+            prev_tag = self.next_tag[tag]
+            body = fa.left_quot([tag])
+            moved = body.comp_rewrite(self.to_rewrite([prev_tag], reverse=True))
+            tagged = nfa.words_acceptor([prev_tag], charas=list(self.charas)) @ moved
+            result = tagged if result is None else (result | tagged)
+
+        if result is None:
+            result = nfa.words_acceptor([], charas=list(self.charas))
+        return result
+
+    # ==================== 标准化与 SG ====================
+
+    def standardize(self, word):
+        """把局面标准化为 (标签, 按序排列的正整数元组)。
+
+        word 为 str 时是标签 + ox-词（如 "Lx" 为空局面、"Lxox" 为单堆 (1,)）；
+        word 为 tuple 时是 (标签, 堆元组)。
+        """
+        if type(word) is str:
+            tag = word[:1]
+            body = tuple(len(o) for o in word[1:].split("x") if o)
+            word = (tag, body)
+
+        tag, body = word
+        body = tuple(sorted(heap for heap in body if heap > 0))
+
+        # 去掉双方都无法移动的堆
+        if self.unmovable_heaps is not None:
+            body = tuple(heap for heap in body if
+                         (heap not in self.unmovable_heaps["L"])
+                         or (heap not in self.unmovable_heaps["R"]))
+
+        return (tag, body)
+
+    def seed_prefixes(self):
+        """合法局面以标签 L 或 R 开头；x、o 开头不可能合法。"""
+        return ["L", "R"]
+
+    def enum_standard_suffixes(self, max_size):
+        """枚举测试后缀（无标签 ox 后缀；标签只出现在前缀）。"""
+        seen = set()
+        for multiheap in enum_multiheap(max_size, min_heap=1):
+            for head in range(max_size - sum(multiheap) - len(multiheap)):
+                suffix = head * "o" + "x" + "x".join("o" * heap for heap in multiheap) + "x"
+                if suffix not in seen:
+                    seen.add(suffix)
+                    yield suffix
+
+    def get_next_words(self, word):
+        """word 为 (标签, 堆元组)；给出所有后继。"""
+        tag, body = word
+        next_tag = self.next_tag[tag]
+
+        for i, heap in enumerate(body):
+            for next_heaps in get_next_heaps(heap, self.legal_tooks[tag]):
+                next_body = body[:i] + next_heaps + body[i + 1:]
+                yield (next_tag, next_body)
+
+    def standardize_prefix(self, prefix):
+        """把前缀标准化为规范 str（用于"显然等价"的快速归约）。
+
+        partizan 的前缀 = 标签 + ox 词；标签必须相同，末尾未闭合 o 段长度
+        相同，其余 o 段（含开头段）中大小 > 0 的多重集相同。
+        """
+        if "x" not in prefix:
+            return prefix
+
+        tag = prefix[0]
+        serie = [len(o) for o in prefix[1:].split("x")]
+        tail = serie[-1]
+        closed = tuple(sorted(h for h in serie[:-1] if h > 0))
+        return f"{tag}{closed}|{tail}"
+
+    # ==================== 枚举 ====================
+
+    @staticmethod
+    def enum_games(return_indexes=True, reverse=False, form="0.xx|4.x", terminal_sg=0):
+        """枚举 partizan octal game 的序号和编码。"""
+        if form == "0.xx" or form == "0.xx|4.x":
+            index_L_upb = 72 if "4.x" in form else 64
+
+            for index_L in (range(index_L_upb - 1, -1, -1) if reverse else range(index_L_upb)):
+                code_L = (f"0.{index_L // 8 % 8}{index_L % 8}"
+                          if index_L < 64 else f"4.{index_L % 8}")
+
+                for index_R in (range(index_L, -1, -1) if reverse else range(index_L + 1)):
+                    code_R = (f"0.{index_R // 8 % 8}{index_R % 8}"
+                              if index_R < 64 else f"4.{index_R % 8}")
+                    code = f"{code_L}:{code_R}"
+
+                    if return_indexes:
+                        yield (index_L, index_R), partizan_octal_game(code, terminal_sg)
+                    else:
+                        yield partizan_octal_game(code, terminal_sg)
+        else:
+            raise NotImplementedError
