@@ -1,0 +1,692 @@
+======================================================================
+Kotzig's nim outcome/SG DFA computation (game_dfa reproduction)
+======================================================================
+terminal SG: 0
+mode: outcome(oc)
+universe: quasi_reachable
+LONG_ONLY: True
+max(S) <= 4, each side at least 2 moves
+test suffix length: 12
+outcome/SG DFA max states: 5000
+proof DFA max states: None (no limit)
+max records: 20000000
+start time: 2026-12-01 17:45:49
+
+----- S=[1, 2] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2] (normal): charas=['M', 'x', 'o']
+states: 48
+equivalence class sizes (final states per SG): [13, 19]
+transitions: 71 (trivial 47, nontrivial 24)
+verified: True (search 0.54s + verify 0.01s)
+
+[all states]
+  SG=0: ['Moo', 'Moooooo', 'Moooooox', 'Mooooooxo', 'Mooooooxoxo', 'Mooooxox', 'Mooox', 'Moooxo', 'Mooxoxo', 'Moxo', 'Moxox', 'Mxx', 'Mxxo']
+  SG=1: ['Mooo', 'Moooo', 'Mooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooxox', 'Moooox', 'Mooooxo', 'Mooooxoxo', 'Moooxox', 'Moooxoxo', 'Moox', 'Mooxo', 'Mooxox', 'Mox', 'Moxx', 'Moxxo', 'Mxo']
+  non-final: ['', 'M', 'Mo', 'Mooooooxoo', 'Mooooooxoxoo', 'Mooooxoo', 'Mooooxoxoo', 'Moooxoo', 'Moooxoxoo', 'Mooxoo', 'Mooxoxoo', 'Moxoo', 'Moxxoo', 'Mx', 'Mxoo', 'Mxxoo']
+
+[empty board (n = 1..23)]
+  value: ['P', 'N', 'P', 'N', 'N', 'N', 'P', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N']
+  states: ['M', 'Mo', 'Moo', 'Mooo', 'Moooo', 'Mooooo', 'Moooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo']
+  equivalence class period: (7, 3)
+  outcome/SG period: (7, 1)
+
+[nontrivial transitions]
+  Mooooo@x->Moxx, Mooooooo@x->Mox, Moooooooo@x->Moxx, Mooooooooo@o->Mooooooo, Mooooooooo@x->Mooox, Moooooox@x->Mxx, Mooooooxox@x->Moxx, Mooooooxoxo@x->Moooooox, Moooox@x->Moxx, Mooooxox@x->Mxx, Mooooxoxo@x->Moooox, Mooox@x->Mxx, Moooxox@x->Moxx, Moooxoxo@x->Mooox, Moox@x->Moxx, Mooxox@x->Moxx, Mooxoxo@x->Moox, Moxox@o->Mxo, Moxox@x->Mxx, Moxx@x->Moxx, Moxxo@x->Moxx, Mxo@x->Mox, Mxx@x->Mxx, Mxxo@x->Mxx
+24 nontrivial transitions in total
+result: success (time 0.55s)
+
+----- S=[1, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3] S_R=[1, 2] (normal)
+states: 190
+equivalence class sizes (final states per SG): [57, 85]
+transitions: 314 (trivial 189, nontrivial 125)
+verified: True (search 10.28s + verify 0.10s)
+
+[all states]
+  SG=0: ['Looooooo', 'Loooooox', 'Looooooxo', 'Loooox', 'Looooxo', 'Looooxx', 'Loox', 'Looxo', 'Looxx', 'Loxo', 'Loxooxooxoxo', 'Loxoxo', 'Loxoxooxo', 'Loxoxooxooxoxo', 'Loxoxooxooxoxoxo', 'Loxoxooxooxoxoxx', 'Loxoxooxooxoxoxxoo', 'Loxoxoxo', 'Loxoxoxoo', 'Loxoxoxx', 'Loxoxoxxo', 'Loxoxoxxoo', 'Loxoxoxxoxo', 'Loxoxoxxoxooxo', 'Lxxoo', 'Lxxoxo', 'Lxxx', 'Roooox', 'Rooooxoox', 'Roooxoo', 'Roooxoox', 'Roooxooxoo', 'Roooxooxoox', 'Roooxooxooxox', 'Roox', 'Rooxoo', 'Rooxoox', 'Rooxooxox', 'Rooxooxoxxo', 'Rooxooxoxxoox', 'Rooxooxoxxooxoo', 'Rooxooxoxxox', 'Rooxooxoxxoxoo', 'Rooxooxoxxoxoox', 'Rooxooxoxxoxooxo', 'Rooxxoox', 'Rooxxox', 'Rooxxoxoo', 'Rooxxoxoox', 'Roxoo', 'Roxxo', 'Roxxox', 'Rxoo', 'Rxoox', 'Rxooxo', 'Rxxo', 'Rxxoo']
+  SG=1: ['Looo', 'Loooo', 'Looooo', 'Loooooo', 'Loooooooo', 'Looooooxoo', 'Looooooxoox', 'Looooooxooxo', 'Looooxxo', 'Looooxxoo', 'Looxoo', 'Loxoo', 'Loxoox', 'Loxooxo', 'Loxooxoo', 'Loxooxoox', 'Loxooxooxo', 'Loxooxooxox', 'Loxox', 'Loxoxoo', 'Loxoxoox', 'Loxoxooxoo', 'Loxoxooxoox', 'Loxoxooxooxo', 'Loxoxooxooxox', 'Loxoxooxooxoxox', 'Loxoxooxooxoxoxoo', 'Loxoxooxooxoxoxxo', 'Loxoxox', 'Loxoxoxxox', 'Loxoxoxxoxoo', 'Loxoxoxxoxoox', 'Loxx', 'Loxxo', 'Loxxoo', 'Lxoo', 'Lxoox', 'Lxooxo', 'Lxooxoo', 'Lxooxoox', 'Lxooxooxo', 'Lxxo', 'Lxxox', 'Lxxoxoo', 'Lxxoxoox', 'Lxxoxooxo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Rooooooooox', 'Roooooooooxo', 'Roooooooooxoo', 'Roooooooooxx', 'Roooooooooxxo', 'Roooooooooxxoo', 'Rooooxo', 'Rooooxoo', 'Rooooxooxo', 'Rooox', 'Roooxo', 'Roooxooxo', 'Roooxooxooxo', 'Roooxooxooxoxo', 'Rooxo', 'Rooxooxo', 'Rooxooxoxx', 'Rooxooxoxxoo', 'Rooxooxoxxooxo', 'Rooxooxoxxoxo', 'Rooxx', 'Rooxxo', 'Rooxxoo', 'Rooxxooxo', 'Rooxxooxoo', 'Rooxxoxo', 'Rooxxoxooxo', 'Roxo', 'Roxx', 'Roxxoo', 'Roxxoxo', 'Rxox']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Looooooxooo', 'Looooxxooo', 'Looxooo', 'Lox', 'Loxooo', 'Loxooxooo', 'Loxoxooo', 'Loxoxooxooo', 'Loxoxooxooxoxoxooo', 'Loxoxooxooxoxoxxooo', 'Loxoxoxooo', 'Loxoxoxxooo', 'Loxoxoxxoxooo', 'Loxxooo', 'Lx', 'Lxo', 'Lxooo', 'Lxooxooo', 'Lxx', 'Lxxooo', 'Lxxoxooo', 'R', 'Ro', 'Roo', 'Roooooooooxooo', 'Roooooooooxxooo', 'Rooooxooo', 'Roooxooo', 'Roooxooxooo', 'Rooxooo', 'Rooxooxoxxooo', 'Rooxooxoxxooxooo', 'Rooxooxoxxoxooo', 'Rooxxooo', 'Rooxxooxooo', 'Rooxxoxooo', 'Rox', 'Roxooo', 'Roxxooo', 'Rx', 'Rxo', 'Rxooo', 'Rxx', 'Rxxooo']
+
+[empty board (n = 1..23)]
+  value: ['P', 'N', 'R', 'N', 'N', 'N', 'N', 'R', 'N', 'N', 'N', 'N', 'R', 'N', 'N', 'N', 'N', 'R', 'N', 'N', 'N', 'N', 'R']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Loooooo', 'Looooooo', 'Loooooooo', 'Loooo', 'Looooo', 'Loooooo', 'Looooooo', 'Loooooooo', 'Loooo', 'Looooo', 'Loooooo', 'Looooooo', 'Loooooooo', 'Loooo', 'Looooo', 'Loooooo', 'Looooooo']
+  L equivalence class period: (4, 5)
+  L outcome/SG period: (1, 5)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Rooooo', 'Roooooo', 'Rooooooo']
+  R equivalence class period: (5, 5)
+  R outcome/SG period: (1, 1)
+
+[nontrivial transitions]
+  Looo@x->Lxoox, Looooo@x->Loooox, Looooooo@x->Loox, Loooooooo@o->Loooo, Loooooooo@x->Loooox, Loooooox@x->Looooxx, Looooooxo@x->Lxxx, Looooooxoox@x->Loxx, Looooooxooxo@o->Lxxoxoo, Looooooxooxo@x->Loooooox, Looooxo@o->Lxoo, Looooxo@x->Lxxx, Looooxx@x->Lxxx, Looooxxo@x->Lxoox, Looooxxoo@x->Loooox, Looxo@x->Lxxx, Looxoo@x->Lxxox, Looxx@o->Lxxo, Looxx@x->Lxxx, Loxoox@x->Loxx, Loxooxo@x->Lxxox, Loxooxoox@x->Loxx, Loxooxooxo@o->Loxoxooxoo, Loxooxooxox@x->Loxx, Loxooxooxoxo@o->Loxooxoo, Loxooxooxoxo@x->Loox, Loxox@x->Loxx, Loxoxoox@x->Loxx, Loxoxooxo@x->Loxox, Loxoxooxoox@x->Loxx, Loxoxooxooxo@o->Loxoxooxoo, Loxoxooxooxox@x->Loxx, Loxoxooxooxoxo@o->Loxoxooxoo, Loxoxooxooxoxoxo@x->Lxxx, Loxoxooxooxoxoxoo@x->Loxoxooxooxox, Loxoxooxooxoxoxx@x->Lxxx, Loxoxooxooxoxoxxo@x->Loxoxooxooxox, Loxoxooxooxoxoxxoo@x->Loxoxooxooxoxox, Loxoxoxo@x->Lxxx, Loxoxoxoo@x->Loxoxoxxox, Loxoxoxx@x->Lxxx, Loxoxoxxoo@x->Loxoxox, Loxoxoxxox@x->Loxx, Loxoxoxxoxo@x->Loxoxox, Loxoxoxxoxoox@x->Loxx, Loxoxoxxoxooxo@o->Loxoxoxxoxoo, Loxoxoxxoxooxo@x->Loxoxoxxox, Loxx@x->Loxx, Loxxo@x->Loxx, Loxxoo@x->Loxx, Lxo@x->Lxxx, Lxoox@x->Loxx, Lxooxo@x->Loooox, Lxooxoox@x->Loxx, Lxooxooxo@o->Lxooxoo, Lxooxooxo@x->Lxoox, Lxxoo@x->Loox, Lxxox@x->Loxx, Lxxoxo@x->Loox, Lxxoxoox@x->Loxx, Lxxoxooxo@o->Lxxoxoo, Lxxoxooxo@x->Lxxox, Lxxx@o->Rxxo, Lxxx@x->Lxxx, Rooooo@x->Rxox, Roooooo@x->Rxox, Rooooooo@x->Rxox, Roooooooo@x->Rooox, Rooooooooo@o->Rooooo, Roooooooooxo@x->Loxx, Roooooooooxoo@x->Roooxooxooxox, Roooooooooxx@x->Loxx, Roooooooooxxo@x->Roooxooxooxox, Roooooooooxxoo@x->Rooooooooox, Roooox@x->Rooxx, Rooooxo@x->Loxx, Rooooxoox@x->Lxxx, Rooooxooxo@o->Roooxooxoo, Rooooxooxo@x->Roooox, Rooox@x->Roxx, Roooxo@x->Loxx, Roooxoox@x->Lxxx, Roooxooxo@x->Rooox, Roooxooxoox@x->Lxxx, Roooxooxooxo@o->Roooxooxoo, Roooxooxooxox@x->Lxxx, Roooxooxooxoxo@o->Roooxooxoo, Roooxooxooxoxo@x->Rooooooooox, Rooxo@x->Loxx, Rooxoox@x->Lxxx, Rooxooxo@o->Rxoo, Rooxooxox@o->Rooxo, Rooxooxoxx@x->Loxx, Rooxooxoxxoox@x->Rooxooxoxx, Rooxooxoxxooxo@x->Loxx, Rooxooxoxxooxoo@x->Rooxooxoxxox, Rooxooxoxxox@x->Lxxx, Rooxooxoxxoxo@x->Rooxooxoxxoox, Rooxooxoxxoxoox@x->Lxxx, Rooxooxoxxoxooxo@o->Rooxooxoxxoxoo, Rooxooxoxxoxooxo@x->Rooxooxoxxox, Rooxx@x->Loxx, Rooxxoox@x->Rooxx, Rooxxooxo@x->Loxx, Rooxxooxoo@x->Rooxxox, Rooxxox@x->Lxxx, Rooxxoxo@x->Rooxxoox, Rooxxoxoox@x->Lxxx, Rooxxoxooxo@o->Rooxxoxoo, Rooxxoxooxo@x->Rooxxox, Roxo@x->Loxx, Roxoo@x->Roxxox, Roxx@x->Loxx, Roxxoo@x->Rxox, Roxxox@x->Lxxx, Roxxoxo@o->Rxoo, Roxxoxo@x->Rxox, Rxoox@x->Lxxx, Rxooxo@o->Rxoo, Rxooxo@x->Roxxox, Rxox@o->Roxo, Rxox@x->Roxx, Rxx@x->Lxxx, Rxxo@x->Lxxx, Rxxoo@x->Lxxx
+125 nontrivial transitions in total
+result: success (time 10.38s)
+
+----- S=[1, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 3] (normal): charas=['M', 'x', 'o']
+states: 142
+equivalence class sizes (final states per SG): [46, 62]
+transitions: 231 (trivial 141, nontrivial 90)
+verified: True (search 4.74s + verify 0.06s)
+
+[all states]
+  SG=0: ['Moooooo', 'Moooooooo', 'Moooooxooxo', 'Moooooxooxx', 'Moooooxooxxooxo', 'Moooox', 'Mooooxo', 'Mooooxoo', 'Mooooxx', 'Moooxooxo', 'Moooxxox', 'Moooxxoxo', 'Moox', 'Mooxo', 'Mooxoo', 'Mooxooxoo', 'Mooxooxxo', 'Mooxooxxoo', 'Mooxooxxox', 'Mooxooxxoxo', 'Mooxooxxoxx', 'Mooxooxxoxxo', 'Mooxooxxoxxoo', 'Mooxx', 'Moxoo', 'Moxooxo', 'Moxooxx', 'Moxooxxoo', 'Moxooxxooxo', 'Moxooxxoxxo', 'Moxxo', 'Mxoo', 'Mxooxoo', 'Mxooxoox', 'Mxooxooxo', 'Mxooxxoo', 'Mxooxxox', 'Mxooxxoxo', 'Mxooxxoxx', 'Mxooxxoxxo', 'Mxxoo', 'Mxxoox', 'Mxxooxo', 'Mxxx', 'Mxxxo', 'Mxxxoo']
+  SG=1: ['Mooo', 'Moooo', 'Mooooo', 'Mooooooo', 'Mooooox', 'Moooooxo', 'Moooooxoo', 'Moooooxoox', 'Moooooxooxoo', 'Moooooxooxxo', 'Moooooxooxxoo', 'Moooooxooxxoox', 'Moooooxooxxox', 'Moooooxooxxoxo', 'Moooooxooxxoxx', 'Moooooxooxxoxxo', 'Moooooxooxxoxxoo', 'Mooooxoox', 'Mooooxooxo', 'Mooooxooxoo', 'Mooooxxo', 'Mooooxxoo', 'Mooox', 'Moooxo', 'Moooxoo', 'Moooxoox', 'Moooxooxoo', 'Moooxx', 'Moooxxo', 'Moooxxoo', 'Moooxxoox', 'Moooxxooxo', 'Mooxoox', 'Mooxooxo', 'Mooxooxx', 'Mooxooxxoox', 'Mooxooxxooxo', 'Moxo', 'Moxoox', 'Moxooxoo', 'Moxooxoox', 'Moxooxxo', 'Moxooxxoox', 'Moxooxxox', 'Moxooxxoxo', 'Moxooxxoxx', 'Moxooxxoxxoo', 'Moxx', 'Moxxoo', 'Moxxx', 'Moxxxo', 'Moxxxoo', 'Mxoox', 'Mxooxo', 'Mxooxx', 'Mxooxxo', 'Mxooxxoox', 'Mxooxxooxo', 'Mxooxxoxxoo', 'Mxxo', 'Mxxox', 'Mxxoxo']
+  non-final: ['', 'M', 'Mo', 'Moo', 'Moooooxooo', 'Moooooxooxooo', 'Moooooxooxxooo', 'Moooooxooxxoxxooo', 'Mooooxooo', 'Mooooxooxooo', 'Mooooxxooo', 'Moooxooo', 'Moooxooxooo', 'Moooxxooo', 'Mooxooo', 'Mooxooxooo', 'Mooxooxxooo', 'Mooxooxxoxxooo', 'Mox', 'Moxooo', 'Moxooxooo', 'Moxooxxooo', 'Moxooxxoxxooo', 'Moxxooo', 'Moxxxooo', 'Mx', 'Mxo', 'Mxooo', 'Mxooxooo', 'Mxooxxooo', 'Mxooxxoxxooo', 'Mxx', 'Mxxooo', 'Mxxxooo']
+
+[empty board (n = 1..22)]
+  value: ['P', 'N', 'P', 'N', 'N', 'N', 'P', 'N', 'P', 'N', 'N', 'N', 'P', 'N', 'P', 'N', 'N', 'N', 'P', 'N', 'P', 'N']
+  states: ['M', 'Mo', 'Moo', 'Mooo', 'Moooo', 'Mooooo', 'Moooooo', 'Mooooooo', 'Moooooooo', 'Mooo', 'Moooo', 'Mooooo', 'Moooooo', 'Mooooooo', 'Moooooooo', 'Mooo', 'Moooo', 'Mooooo', 'Moooooo', 'Mooooooo', 'Moooooooo', 'Mooo']
+  equivalence class period: (3, 6)
+  outcome/SG period: (0, 6)
+
+[nontrivial transitions]
+  Moooooo@x->Mxooxoox, Mooooooo@x->Moxooxoox, Moooooooo@o->Mooo, Moooooooo@x->Moox, Mooooox@x->Moooxx, Moooooxo@x->Moxxx, Moooooxooxo@x->Mxxx, Moooooxooxoo@x->Mooooox, Moooooxooxx@x->Mxxx, Moooooxooxxoox@x->Moooooxooxx, Moooooxooxxooxo@o->Moooooxooxxoxxoo, Moooooxooxxooxo@x->Mxxx, Moooooxooxxoxo@o->Moooooxooxxoo, Moooooxooxxoxo@x->Moxxx, Moooooxooxxoxx@x->Moxxx, Moooooxooxxoxxo@x->Moooooxooxxoox, Moooooxooxxoxxoo@x->Moooooxooxxox, Mooooxo@x->Mxxx, Mooooxoox@x->Mxooxx, Mooooxooxo@x->Moxxx, Mooooxooxoo@x->Moooox, Mooooxx@x->Mxxx, Mooooxxo@x->Moooxxoox, Mooooxxoo@x->Moooxxox, Moooxo@x->Moxxx, Moooxoox@x->Moxooxx, Moooxooxo@x->Mxxx, Moooxooxoo@x->Mooox, Moooxx@x->Moxxx, Moooxxoox@x->Moooxx, Moooxxooxo@o->Mooooxxoo, Moooxxooxo@x->Moxxx, Moooxxox@x->Mooooxx, Moooxxoxo@o->Moooxxoo, Moooxxoxo@x->Mxxx, Mooxo@x->Mxxx, Mooxooxo@x->Moxxx, Mooxooxoo@x->Moox, Mooxooxx@x->Moxxx, Mooxooxxoox@x->Mooxooxx, Mooxooxxooxo@o->Mooxooxxoxxoo, Mooxooxxooxo@x->Moxxx, Mooxooxxoxo@o->Mooxooxxoo, Mooxooxxoxo@x->Mxxx, Mooxooxxoxx@x->Mxxx, Mooxooxxoxxo@x->Mooxooxxoox, Mooxooxxoxxoo@x->Mooxooxxox, Mooxx@o->Mxxo, Mooxx@x->Mxxx, Moxo@x->Moxxx, Moxooxo@x->Mxxx, Moxooxoox@o->Moxo, Moxooxoox@x->Moxx, Moxooxx@x->Mxxx, Moxooxxoox@x->Moxooxx, Moxooxxooxo@o->Moxooxxoxxoo, Moxooxxooxo@x->Mxxx, Moxooxxoxo@o->Moxooxxoo, Moxooxxoxo@x->Moxxx, Moxooxxoxx@x->Moxxx, Moxooxxoxxo@x->Moxooxxoox, Moxooxxoxxoo@x->Moxooxxox, Moxxo@x->Mxxoox, Moxxoo@x->Mxxox, Moxxx@x->Moxxx, Moxxxo@x->Moxxx, Moxxxoo@x->Moxxx, Mxo@x->Mxxx, Mxooxo@x->Moxxx, Mxooxoox@x->Mooxx, Mxooxooxo@o->Mxoo, Mxooxooxo@x->Mxxx, Mxooxx@x->Moxxx, Mxooxxoox@x->Mxooxx, Mxooxxooxo@o->Mxooxxoxxoo, Mxooxxooxo@x->Moxxx, Mxooxxoxo@o->Mxooxxoo, Mxooxxoxo@x->Mxxx, Mxooxxoxx@x->Mxxx, Mxooxxoxxo@x->Mxooxxoox, Mxooxxoxxoo@x->Mxooxxox, Mxxoox@x->Mooxx, Mxxooxo@o->Moxxoo, Mxxooxo@x->Mxxx, Mxxox@x->Moxx, Mxxoxo@o->Mxxoo, Mxxoxo@x->Moxxx, Mxxx@x->Mxxx, Mxxxo@x->Mxxx, Mxxxoo@x->Mxxx
+90 nontrivial transitions in total
+result: success (time 4.80s)
+
+----- S=[2, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3] S_R=[1, 2] (normal)
+states: 131
+equivalence class sizes (final states per SG): [39, 58]
+transitions: 224 (trivial 130, nontrivial 94)
+verified: True (search 6.65s + verify 0.08s)
+
+[all states]
+  SG=0: ['Loooooo', 'Loooooooox', 'Looooooooxoxoxx', 'Loooox', 'Looooxoxoo', 'Looooxoxox', 'Looooxoxoxx', 'Looooxx', 'Looooxxo', 'Looooxxoox', 'Looooxxooxo', 'Looooxxoxoo', 'Loxo', 'Loxooxo', 'Loxooxx', 'Lxoxo', 'Lxoxoo', 'Lxxoo', 'Lxxoox', 'Lxxooxx', 'Lxxx', 'Roooo', 'Roooooooo', 'Roooxo', 'Roooxooxo', 'Roooxoxoxo', 'Rooxoo', 'Rooxooxo', 'Rooxooxox', 'Rooxooxoxo', 'Rooxooxxo', 'Rooxox', 'Rooxoxo', 'Rooxoxoxxoo', 'Roxo', 'Roxox', 'Roxxo', 'Rxxo', 'Rxxoo']
+  SG=1: ['Looo', 'Loooo', 'Looooo', 'Looooooo', 'Loooooooo', 'Looooooooxo', 'Looooooooxox', 'Looooooooxoxo', 'Looooooooxoxoo', 'Looooooooxoxox', 'Looooooooxoxoxxo', 'Looooooooxoxoxxoo', 'Looooxo', 'Looooxox', 'Looooxoxo', 'Looooxoxoxxo', 'Looooxoxoxxoo', 'Looooxxoo', 'Looooxxox', 'Looooxxoxo', 'Loox', 'Looxo', 'Looxoo', 'Loxoo', 'Loxoox', 'Lxoo', 'Lxox', 'Lxoxx', 'Lxoxxo', 'Lxxo', 'Lxxooxo', 'Rooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Rooooooooo', 'Rooooooooox', 'Rooox', 'Roooxoo', 'Roooxoox', 'Roooxox', 'Roooxoxo', 'Roooxoxox', 'Roox', 'Rooxo', 'Rooxoox', 'Rooxooxoxoo', 'Rooxooxx', 'Rooxoxoo', 'Rooxoxox', 'Rooxoxoxo', 'Rooxoxoxx', 'Rooxoxoxxo', 'Roxoxo', 'Roxx', 'Roxxoo', 'Rxoo', 'Rxox']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Looooooooxoxooo', 'Looooooooxoxoxxooo', 'Looooxoxooo', 'Looooxoxoxxooo', 'Looooxxooo', 'Looooxxoxooo', 'Looxooo', 'Lox', 'Loxooo', 'Lx', 'Lxo', 'Lxooo', 'Lxoxooo', 'Lxx', 'Lxxooo', 'R', 'Ro', 'Roo', 'Roooxooo', 'Rooxooo', 'Rooxooxoxooo', 'Rooxoxooo', 'Rooxoxoxxooo', 'Rox', 'Roxxooo', 'Rx', 'Rxo', 'Rxooo', 'Rxx', 'Rxxooo']
+
+[empty board (n = 1..23)]
+  value: ['P', 'R', 'R', 'N', 'L', 'N', 'R', 'N', 'L', 'N', 'R', 'N', 'L', 'N', 'R', 'N', 'L', 'N', 'R', 'N', 'L', 'N', 'R']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Loooooo', 'Looooooo', 'Loooooooo', 'Looooo', 'Loooooo', 'Looooooo', 'Loooooooo', 'Looooo', 'Loooooo', 'Looooooo', 'Loooooooo', 'Looooo', 'Loooooo', 'Looooooo', 'Loooooooo', 'Looooo', 'Loooooo']
+  L equivalence class period: (5, 4)
+  L outcome/SG period: (2, 4)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Rooooooooo', 'Roooooo']
+  R equivalence class period: (6, 4)
+  R outcome/SG period: (0, 4)
+
+[nontrivial transitions]
+  Looo@x->Lxoxx, Looooo@x->Loxooxx, Loooooo@x->Loox, Looooooo@x->Lxoxx, Loooooooo@o->Looooo, Loooooooox@x->Looooxx, Looooooooxo@o->Lxoo, Looooooooxox@x->Lxoxx, Looooooooxoxoo@x->Looooooooxoxoxx, Looooooooxoxox@o->Looooooooxo, Looooooooxoxoxx@x->Lxxx, Looooooooxoxoxxo@x->Looooooooxox, Looooooooxoxoxxoo@x->Looooooooxoxox, Looooxo@o->Lxoo, Looooxox@x->Lxoxx, Looooxoxoo@x->Looooxoxoxx, Looooxoxox@o->Looooxo, Looooxoxoxx@x->Lxxx, Looooxoxoxxo@x->Looooxox, Looooxoxoxxoo@x->Looooxoxox, Looooxx@x->Lxxx, Looooxxoox@x->Looooxx, Looooxxooxo@o->Lxoo, Looooxxooxo@x->Looooxxox, Looooxxox@x->Lxoxx, Looooxxoxo@x->Looooxxoox, Looooxxoxoo@x->Looooxx, Loox@x->Lxoxx, Looxo@x->Loxoox, Looxoo@x->Loxooxx, Lox@x->Lxxx, Loxo@x->Loox, Loxooxo@o->Lxoo, Loxooxo@x->Loox, Loxooxx@o->Loxo, Loxooxx@x->Lxxx, Lxoo@x->Lxoxx, Lxoxo@x->Lxxoox, Lxoxoo@x->Lxxooxx, Lxoxx@x->Lxoxx, Lxoxxo@o->Lxoo, Lxoxxo@x->Lxoxx, Lxxo@x->Lxox, Lxxooxo@o->Lxoo, Lxxooxo@x->Lxox, Lxxooxx@o->Lxxo, Lxxooxx@x->Lxxx, Lxxx@o->Rxxo, Lxxx@x->Lxxx, Roooo@x->Roxox, Rooooo@x->Rxox, Roooooo@x->Rooxooxx, Rooooooo@x->Rooox, Roooooooo@x->Roxox, Rooooooooo@o->Roooooo, Rooooooooox@o->Rooxooxo, Rooooooooox@x->Roxx, Rooox@x->Lxoxx, Roooxoox@x->Lxoxx, Roooxooxo@o->Rooxoo, Roooxooxo@x->Roxox, Roooxox@x->Rooxooxx, Roooxoxo@o->Rxoo, Roooxoxox@x->Roxx, Roooxoxoxo@o->Rooxooxoxoo, Roooxoxoxo@x->Roooxox, Roox@x->Lxoxx, Rooxooxo@o->Rxxoo, Rooxooxox@x->Lxxx, Rooxooxoxo@x->Rooxoox, Rooxooxoxoo@x->Rooxooxx, Rooxooxx@x->Lxoxx, Rooxooxxo@o->Rooxoo, Rooxooxxo@x->Rooxooxox, Rooxox@x->Lxxx, Rooxoxoo@x->Rooxoxoxx, Rooxoxoxo@o->Rxxoo, Rooxoxoxo@x->Rooxox, Rooxoxoxx@x->Lxoxx, Rooxoxoxxo@x->Rooxox, Rooxoxoxxoo@x->Rooxoxox, Roxo@o->Rxxoo, Roxox@x->Lxxx, Roxoxo@o->Rxoo, Roxoxo@x->Rxox, Roxx@x->Lxoxx, Roxxo@x->Roxox, Roxxoo@x->Rxox, Rxoo@x->Roxx, Rxox@o->Roxo, Rxox@x->Roxx, Rxx@x->Lxxx, Rxxo@x->Lxxx, Rxxoo@x->Lxxx
+94 nontrivial transitions in total
+result: success (time 6.73s)
+
+----- S=[2, 3]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 49.00s)
+
+----- S=[2, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[2, 3] (normal): charas=['M', 'x', 'o']
+states: 155
+equivalence class sizes (final states per SG): [55, 62]
+transitions: 249 (trivial 154, nontrivial 95)
+verified: True (search 10.68s + verify 0.07s)
+
+[all states]
+  SG=0: ['Moooo', 'Moooooo', 'Mooooooo', 'Moooooooooo', 'Mooooooooooo', 'Moooooooooooo', 'Moooooooooox', 'Mooooooooooxooxoo', 'Mooooooooooxooxoox', 'Mooooooox', 'Moooooooxoox', 'Moooooooxooxo', 'Moooooooxooxoo', 'Moooooox', 'Mooooooxo', 'Mooooooxoo', 'Mooooooxooxo', 'Mooooooxooxoo', 'Mooooox', 'Moooooxooxoox', 'Mooooxooxoo', 'Moooxoox', 'Moooxooxo', 'Moooxoxx', 'Moox', 'Mooxoo', 'Mooxoox', 'Mooxooxo', 'Mooxooxoo', 'Mooxooxox', 'Mooxooxoxo', 'Mooxooxoxoo', 'Mooxooxoxox', 'Mooxooxoxoxo', 'Mooxooxoxoxoo', 'Mooxooxoxoxx', 'Mooxoxo', 'Mooxoxoo', 'Mooxoxx', 'Moxo', 'Moxooxo', 'Moxooxoox', 'Moxox', 'Mxooxoo', 'Mxooxoox', 'Mxooxox', 'Mxooxoxoxoo', 'Mxooxoxx', 'Mxoxo', 'Mxoxoo', 'Mxoxox', 'Mxoxoxx', 'Mxxx', 'Mxxxo', 'Mxxxoo']
+  SG=1: ['Mooo', 'Mooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooooooooo', 'Moooooooooooooo', 'Mooooooooooooooo', 'Mooooooooooxo', 'Mooooooooooxoo', 'Mooooooooooxoox', 'Mooooooooooxooxo', 'Moooooooxo', 'Moooooooxoo', 'Moooooooxooxoox', 'Mooooooxoox', 'Moooooxo', 'Moooooxoo', 'Moooooxoox', 'Moooooxooxo', 'Moooooxooxoo', 'Moooox', 'Mooooxo', 'Mooooxoo', 'Mooooxoox', 'Mooooxooxo', 'Mooox', 'Moooxo', 'Moooxoo', 'Moooxooxoo', 'Moooxox', 'Moooxoxo', 'Moooxoxoo', 'Moooxoxox', 'Moooxoxoxo', 'Moooxoxoxoo', 'Moooxoxoxx', 'Mooxo', 'Mooxooxoox', 'Mooxooxoxx', 'Mooxox', 'Mooxx', 'Moxoo', 'Moxoox', 'Moxooxoo', 'Moxoxo', 'Moxoxoo', 'Mxoo', 'Mxoox', 'Mxooxo', 'Mxooxooxo', 'Mxooxoxo', 'Mxooxoxoo', 'Mxooxoxox', 'Mxooxoxoxo', 'Mxooxoxoxx', 'Mxox', 'Mxoxx', 'Mxoxxx', 'Mxoxxxo', 'Mxoxxxoo', 'Mxxo', 'Mxxoo']
+  non-final: ['', 'M', 'Mo', 'Moo', 'Mooooooooooxooo', 'Mooooooooooxooxooo', 'Moooooooxooo', 'Moooooooxooxooo', 'Mooooooxooo', 'Mooooooxooxooo', 'Moooooxooo', 'Moooooxooxooo', 'Mooooxooo', 'Mooooxooxooo', 'Moooxooo', 'Moooxooxooo', 'Moooxoxooo', 'Moooxoxoxooo', 'Mooxooo', 'Mooxooxooo', 'Mooxooxoxooo', 'Mooxooxoxoxooo', 'Mooxoxooo', 'Mox', 'Moxooo', 'Moxooxooo', 'Moxoxooo', 'Mx', 'Mxo', 'Mxooo', 'Mxooxooo', 'Mxooxoxooo', 'Mxooxoxoxooo', 'Mxoxooo', 'Mxoxxxooo', 'Mxx', 'Mxxooo', 'Mxxxooo']
+
+[empty board (n = 1..29)]
+  value: ['P', 'P', 'P', 'N', 'P', 'N', 'P', 'P', 'N', 'N', 'P', 'P', 'P', 'N', 'N', 'N', 'P', 'P', 'N', 'N', 'N', 'P', 'P', 'N', 'N', 'N', 'P', 'P', 'N']
+  states: ['M', 'Mo', 'Moo', 'Mooo', 'Moooo', 'Mooooo', 'Moooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Moooooooooo', 'Mooooooooooo', 'Moooooooooooo', 'Mooooooooooooo', 'Moooooooooooooo', 'Mooooooooooooooo', 'Mooooooooooo', 'Moooooooooooo', 'Mooooooooooooo', 'Moooooooooooooo', 'Mooooooooooooooo', 'Mooooooooooo', 'Moooooooooooo', 'Mooooooooooooo', 'Moooooooooooooo', 'Mooooooooooooooo', 'Mooooooooooo', 'Moooooooooooo', 'Mooooooooooooo']
+  equivalence class period: (11, 5)
+  outcome/SG period: (11, 5)
+
+[nontrivial transitions]
+  Moooooooo@x->Mooox, Mooooooooo@x->Mxoxxx, Mooooooooooo@x->Moooooox, Moooooooooooo@x->Moox, Mooooooooooooo@x->Mooox, Moooooooooooooo@x->Mxoxxx, Mooooooooooooooo@o->Mooooooooooo, Mooooooooooooooo@x->Mooooox, Moooooooooox@x->Mxoxoxx, Mooooooooooxo@x->Mxox, Mooooooooooxoox@x->Mxoxxx, Mooooooooooxooxo@x->Moooxox, Mooooooooooxooxoox@o->Mooooooooooxo, Mooooooooooxooxoox@x->Mxxx, Mooooooox@x->Mooxx, Moooooooxo@x->Mooxox, Moooooooxoox@x->Mxxx, Moooooooxooxo@x->Mooxooxox, Moooooooxooxoox@o->Moooooooxo, Moooooooxooxoox@x->Mxoxxx, Moooooox@x->Mxxx, Mooooooxo@x->Mooxooxox, Mooooooxoox@x->Mxoxxx, Mooooooxooxo@x->Mxoxox, Mooooooxooxoo@x->Moooooox, Mooooox@x->Mxoxoxx, Moooooxo@x->Mxox, Moooooxoox@x->Mxoxxx, Moooooxooxo@x->Moooxox, Moooooxooxoox@o->Moooooxo, Moooooxooxoox@x->Mxxx, Moooox@x->Mxoxxx, Mooooxo@x->Mxoxxx, Mooooxoox@x->Mxoxxx, Mooooxooxo@x->Mxoxxx, Mooooxooxoo@x->Moooox, Mooox@x->Mxoxxx, Moooxoox@x->Mxxx, Moooxooxo@x->Moxox, Moooxooxoo@x->Mooox, Moooxoxoo@x->Moooxoxoxx, Moooxoxoxo@x->Moooxox, Moooxoxoxoo@x->Moooxoxx, Moooxoxoxx@o->Moooxoxoxo, Moooxoxoxx@x->Mxoxxx, Moooxoxx@o->Moooxoxo, Moooxoxx@x->Mxxx, Mooxoox@x->Mxxx, Mooxooxoox@o->Mooxo, Mooxooxoox@x->Mxoxxx, Mooxooxoxoo@x->Mooxooxoxoxx, Mooxooxoxoxo@x->Mooxooxox, Mooxooxoxoxoo@x->Mooxooxoxx, Mooxooxoxoxx@o->Mooxooxoxoxo, Mooxooxoxoxx@x->Mxxx, Mooxooxoxx@o->Mooxooxoxo, Mooxooxoxx@x->Mxoxxx, Mooxoxo@x->Moxox, Mooxoxoo@x->Mooxx, Mooxoxx@o->Mooxoxo, Mooxoxx@x->Mxxx, Mooxx@o->Moxoxo, Mooxx@x->Mxoxxx, Mox@x->Mxxx, Moxoox@x->Mxoxxx, Moxooxo@x->Mxoxox, Moxooxoox@o->Moxo, Moxooxoox@x->Mxxx, Moxox@x->Mooxx, Moxoxo@x->Mooxox, Moxoxoo@x->Mooxoxx, Mxoox@x->Mxoxxx, Mxooxoox@x->Mxxx, Mxooxooxo@o->Mxoo, Mxooxooxo@x->Mxox, Mxooxoxoo@x->Mxooxoxoxx, Mxooxoxoxo@x->Mxooxox, Mxooxoxoxoo@x->Mxooxoxx, Mxooxoxoxx@o->Mxooxoxoxo, Mxooxoxoxx@x->Mxoxxx, Mxooxoxx@o->Mxooxoxo, Mxooxoxx@x->Mxxx, Mxoxoo@x->Mxoxoxx, Mxoxox@o->Mxxo, Mxoxoxx@o->Mxxo, Mxoxoxx@x->Mxxx, Mxoxx@o->Mxoxo, Mxoxxx@x->Mxoxxx, Mxoxxxo@x->Mxoxxx, Mxoxxxoo@x->Mxoxxx, Mxxo@x->Mxox, Mxxoo@x->Mxoxx, Mxxx@x->Mxxx, Mxxxo@x->Mxxx, Mxxxoo@x->Mxxx
+95 nontrivial transitions in total
+result: success (time 10.75s)
+
+----- S=[1, 2, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[1, 2] (normal)
+states: 59
+equivalence class sizes (final states per SG): [20, 19]
+transitions: 108 (trivial 58, nontrivial 50)
+verified: True (search 1.17s + verify 0.04s)
+
+[all states]
+  SG=0: ['Loxo', 'Lxoxo', 'Lxxoo', 'Lxxoox', 'Lxxooxx', 'Lxxx', 'Roooo', 'Rooooo', 'Roooox', 'Rooox', 'Roooxo', 'Roox', 'Rooxox', 'Rooxoxo', 'Rooxxoo', 'Roxo', 'Roxox', 'Roxxo', 'Rxoo', 'Rxxo']
+  SG=1: ['Looo', 'Loox', 'Looxo', 'Looxox', 'Loxx', 'Loxxo', 'Lxoo', 'Lxox', 'Lxxo', 'Lxxooxo', 'Rooo', 'Rooooxo', 'Rooxo', 'Rooxx', 'Rooxxo', 'Roxoxo', 'Roxx', 'Roxxoo', 'Rxox']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Lox', 'Lx', 'Lxo', 'Lxooo', 'Lxx', 'Lxxooo', 'R', 'Ro', 'Roo', 'Rooxxooo', 'Rox', 'Roxxooo', 'Rx', 'Rxo', 'Rxooo', 'Rxx']
+
+[empty board (n = 1..19)]
+  value: ['P', 'N', 'P', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo', 'Looo']
+  L equivalence class period: (3, 1)
+  L outcome/SG period: (3, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo', 'Rooooo']
+  R equivalence class period: (5, 1)
+  R outcome/SG period: (4, 1)
+
+[nontrivial transitions]
+  Looo@o->Looo, Looo@x->Loxx, Loox@x->Loxx, Looxo@o->Lxoo, Looxox@o->Loxo, Looxox@x->Loxx, Loxo@o->Lxoo, Loxo@x->Loox, Loxx@x->Loxx, Loxxo@o->Lxoo, Loxxo@x->Loxx, Lxoo@x->Loxx, Lxox@x->Loxx, Lxoxo@o->Lxoo, Lxoxo@x->Lxxoox, Lxxo@x->Lxox, Lxxooxo@o->Lxoo, Lxxooxo@x->Lxox, Lxxooxx@o->Lxxo, Lxxooxx@x->Lxxx, Lxxx@o->Rxxo, Lxxx@x->Lxxx, Rooooo@o->Rooooo, Rooooo@x->Lxxx, Roooox@x->Lxxx, Rooooxo@o->Rxoo, Rooooxo@x->Rooox, Rooox@x->Lxxx, Roooxo@o->Rxoo, Roooxo@x->Roooox, Rooxo@o->Rxoo, Rooxox@x->Lxxx, Rooxoxo@o->Rxoo, Rooxoxo@x->Roox, Rooxx@x->Loxx, Rooxxo@x->Rooxox, Rooxxoo@x->Roox, Roxo@o->Rxoo, Roxox@x->Lxxx, Roxoxo@o->Rxoo, Roxoxo@x->Rxox, Roxx@x->Loxx, Roxxo@x->Roxox, Roxxoo@x->Rxox, Rxoo@x->Lxxx, Rxox@o->Roxo, Rxox@x->Roxx, Rxx@x->Lxxx, Rxxo@o->Rxoo, Rxxo@x->Lxxx
+50 nontrivial transitions in total
+result: success (time 1.21s)
+
+----- S=[1, 2, 3]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[1, 3] (normal)
+states: 388
+equivalence class sizes (final states per SG): [147, 151]
+transitions: 626 (trivial 387, nontrivial 239)
+verified: True (search 21.36s + verify 0.26s)
+
+[all states]
+  SG=0: ['Loooox', 'Loox', 'Looxoo', 'Looxxoox', 'Loxooxx', 'Loxooxxoo', 'Loxooxxooxox', 'Loxooxxooxoxx', 'Loxooxxooxoxxoo', 'Loxooxxooxoxxoox', 'Loxxo', 'Loxxox', 'Lxoo', 'Lxooxooxoo', 'Lxooxxoo', 'Lxooxxoxxo', 'Lxoxoo', 'Lxxoo', 'Lxxoox', 'Lxxooxo', 'Lxxooxox', 'Lxxooxoxx', 'Lxxooxoxxo', 'Lxxooxoxxoo', 'Lxxooxoxxoox', 'Lxxooxoxxooxo', 'Lxxooxoxxooxoo', 'Lxxooxx', 'Lxxx', 'Lxxxo', 'Lxxxoo', 'Roooo', 'Roooooo', 'Rooooooo', 'Roooooox', 'Rooooox', 'Roooooxo', 'Roooooxoo', 'Roooooxx', 'Roooooxxo', 'Roooooxxoox', 'Roooox', 'Rooooxo', 'Rooooxoo', 'Rooooxooxo', 'Rooooxooxox', 'Rooooxooxoxx', 'Rooooxooxoxxo', 'Rooooxooxoxxoo', 'Rooooxooxxo', 'Rooooxooxxoo', 'Rooooxooxxooxo', 'Rooooxooxxooxoxo', 'Rooooxooxxooxoxxo', 'Rooooxooxxooxoxxoo', 'Rooooxooxxooxoxxooxo', 'Rooooxooxxooxoxxooxoo', 'Rooooxx', 'Rooooxxoox', 'Rooooxxooxo', 'Roooxoo', 'Roooxooxo', 'Roooxooxx', 'Roooxooxxo', 'Roooxooxxoo', 'Roooxooxxooxo', 'Roooxooxxooxoo', 'Roooxooxxox', 'Roooxooxxoxx', 'Roooxooxxoxxo', 'Roooxooxxoxxoox', 'Roooxxox', 'Roox', 'Rooxo', 'Rooxoo', 'Rooxooxo', 'Rooxooxox', 'Rooxooxoxx', 'Rooxooxoxxo', 'Rooxooxoxxoo', 'Rooxooxxo', 'Rooxooxxoo', 'Rooxooxxooxoxo', 'Rooxx', 'Roxo', 'Roxoo', 'Roxooxo', 'Roxooxoo', 'Roxooxoox', 'Roxooxooxo', 'Roxooxooxox', 'Roxooxooxoxx', 'Roxooxooxoxxo', 'Roxooxooxoxxoo', 'Roxooxooxxo', 'Roxooxooxxoox', 'Roxooxooxxooxo', 'Roxooxooxxooxoxo', 'Roxooxooxxooxoxxo', 'Roxooxooxxooxoxxooxo', 'Roxooxooxxooxoxxooxoo', 'Roxooxx', 'Roxooxxo', 'Roxooxxoo', 'Roxooxxox', 'Roxooxxoxo', 'Roxooxxoxxo', 'Roxooxxoxxoox', 'Roxooxxoxxooxo', 'Roxox', 'Roxoxo', 'Roxoxoxo', 'Roxoxoxoo', 'Roxoxxoox', 'Roxoxxooxo', 'Roxoxxooxoxo', 'Roxoxxooxoxxo', 'Roxoxxooxoxxooxo', 'Roxoxxooxoxxooxoo', 'Roxoxxoxo', 'Roxoxxoxxo', 'Roxoxxoxxooxoo', 'Roxxo', 'Roxxooxoxo', 'Rxoo', 'Rxooxoo', 'Rxooxoox', 'Rxooxooxo', 'Rxooxooxoo', 'Rxooxooxoox', 'Rxooxooxooxo', 'Rxooxooxooxoo', 'Rxooxooxx', 'Rxooxooxxoo', 'Rxooxooxxoox', 'Rxooxooxxooxo', 'Rxooxooxxox', 'Rxooxox', 'Rxooxoxo', 'Rxooxoxoo', 'Rxooxoxx', 'Rxooxoxxo', 'Rxooxxoo', 'Rxxoo', 'Rxxoox', 'Rxxooxo', 'Rxxoxo']
+  SG=1: ['Looo', 'Loooo', 'Looooo', 'Loooooo', 'Looox', 'Loooxx', 'Loooxxo', 'Loooxxoo', 'Loooxxoox', 'Looxo', 'Looxoox', 'Looxooxo', 'Looxooxoo', 'Looxx', 'Looxxo', 'Looxxoo', 'Looxxooxo', 'Looxxooxoo', 'Loxo', 'Loxoo', 'Loxoox', 'Loxooxo', 'Loxooxox', 'Loxooxoxx', 'Loxooxoxxo', 'Loxooxoxxoo', 'Loxooxxo', 'Loxooxxoox', 'Loxooxxooxo', 'Loxooxxooxoxo', 'Loxooxxooxoxxo', 'Loxooxxooxoxxooxo', 'Loxooxxooxoxxooxoo', 'Loxx', 'Loxxoo', 'Loxxoxo', 'Loxxx', 'Loxxxo', 'Loxxxoo', 'Lxoox', 'Lxooxo', 'Lxooxoo', 'Lxooxoox', 'Lxooxooxo', 'Lxooxx', 'Lxooxxo', 'Lxooxxoox', 'Lxooxxooxo', 'Lxooxxooxoo', 'Lxooxxox', 'Lxooxxoxx', 'Lxooxxoxxoo', 'Lxooxxoxxoox', 'Lxooxxoxxox', 'Lxox', 'Lxoxo', 'Lxxo', 'Lxxooxoxo', 'Rooo', 'Rooooo', 'Roooooxoox', 'Roooooxxoo', 'Rooooxoox', 'Rooooxooxx', 'Rooooxooxxoox', 'Rooooxooxxooxox', 'Rooooxooxxooxoxx', 'Rooooxooxxooxoxxoox', 'Rooooxxo', 'Rooooxxoo', 'Rooooxxooxoo', 'Rooooxxox', 'Rooooxxoxo', 'Rooox', 'Roooxo', 'Roooxoox', 'Roooxooxoo', 'Roooxooxxoox', 'Roooxooxxoxxoo', 'Roooxx', 'Roooxxo', 'Roooxxoo', 'Roooxxoox', 'Roooxxooxo', 'Roooxxooxoo', 'Rooxoox', 'Rooxooxx', 'Rooxooxxoox', 'Rooxooxxooxo', 'Rooxooxxooxox', 'Rooxooxxooxoxx', 'Rooxooxxooxoxxo', 'Rooxooxxooxoxxoo', 'Rooxooxxooxoxxoox', 'Rooxooxxooxoxxooxo', 'Rooxooxxooxoxxooxoo', 'Roxoox', 'Roxooxooxx', 'Roxooxooxxoo', 'Roxooxooxxooxox', 'Roxooxooxxooxoxx', 'Roxooxooxxooxoxxoo', 'Roxooxooxxooxoxxoox', 'Roxooxxoxx', 'Roxooxxoxxoo', 'Roxoxoo', 'Roxoxox', 'Roxoxx', 'Roxoxxo', 'Roxoxxoo', 'Roxoxxooxoo', 'Roxoxxooxox', 'Roxoxxooxoxx', 'Roxoxxooxoxxoo', 'Roxoxxooxoxxoox', 'Roxoxxox', 'Roxoxxoxx', 'Roxoxxoxxoo', 'Roxoxxoxxoox', 'Roxoxxoxxooxo', 'Roxx', 'Roxxoo', 'Roxxoox', 'Roxxooxo', 'Roxxooxox', 'Roxxooxoxx', 'Roxxooxoxxo', 'Roxxooxoxxoo', 'Roxxooxoxxoox', 'Roxxooxoxxooxo', 'Roxxooxoxxooxoo', 'Rxoox', 'Rxooxo', 'Rxooxooxxo', 'Rxooxooxxooxoo', 'Rxooxoxxoo', 'Rxooxoxxox', 'Rxooxx', 'Rxooxxo', 'Rxooxxoox', 'Rxooxxooxo', 'Rxooxxooxox', 'Rxooxxooxoxo', 'Rxooxxooxoxx', 'Rxooxxooxoxxo', 'Rxooxxooxoxxoo', 'Rxooxxooxoxxoox', 'Rxooxxooxoxxooxo', 'Rxooxxooxoxxooxoo', 'Rxxo', 'Rxxox']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Loooxxooo', 'Looxooo', 'Looxooxooo', 'Looxxooo', 'Looxxooxooo', 'Lox', 'Loxooo', 'Loxooxoxxooo', 'Loxooxxooo', 'Loxooxxooxoxxooo', 'Loxooxxooxoxxooxooo', 'Loxxooo', 'Loxxxooo', 'Lx', 'Lxo', 'Lxooo', 'Lxooxooo', 'Lxooxooxooo', 'Lxooxxooo', 'Lxooxxooxooo', 'Lxooxxoxxooo', 'Lxoxooo', 'Lxx', 'Lxxooo', 'Lxxooxoxxooo', 'Lxxooxoxxooxooo', 'Lxxxooo', 'R', 'Ro', 'Roo', 'Roooooxooo', 'Roooooxxooo', 'Rooooxooo', 'Rooooxooxoxxooo', 'Rooooxooxxooo', 'Rooooxooxxooxoxxooo', 'Rooooxooxxooxoxxooxooo', 'Rooooxxooo', 'Rooooxxooxooo', 'Roooxooo', 'Roooxooxooo', 'Roooxooxxooo', 'Roooxooxxooxooo', 'Roooxooxxoxxooo', 'Roooxxooo', 'Roooxxooxooo', 'Rooxooo', 'Rooxooxoxxooo', 'Rooxooxxooo', 'Rooxooxxooxoxxooo', 'Rooxooxxooxoxxooxooo', 'Rox', 'Roxooo', 'Roxooxooo', 'Roxooxooxoxxooo', 'Roxooxooxxooo', 'Roxooxooxxooxoxxooo', 'Roxooxooxxooxoxxooxooo', 'Roxooxxooo', 'Roxooxxoxxooo', 'Roxoxooo', 'Roxoxoxooo', 'Roxoxxooo', 'Roxoxxooxooo', 'Roxoxxooxoxxooo', 'Roxoxxooxoxxooxooo', 'Roxoxxoxxooo', 'Roxoxxoxxooxooo', 'Roxxooo', 'Roxxooxoxxooo', 'Roxxooxoxxooxooo', 'Rx', 'Rxo', 'Rxooo', 'Rxooxooo', 'Rxooxooxooo', 'Rxooxooxooxooo', 'Rxooxooxxooo', 'Rxooxooxxooxooo', 'Rxooxoxooo', 'Rxooxoxxooo', 'Rxooxxooo', 'Rxooxxooxoxxooo', 'Rxooxxooxoxxooxooo', 'Rxx', 'Rxxooo']
+
+[empty board (n = 1..21)]
+  value: ['P', 'N', 'L', 'N', 'L', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo']
+  L equivalence class period: (6, 1)
+  L outcome/SG period: (1, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo']
+  R equivalence class period: (7, 1)
+  R outcome/SG period: (6, 1)
+
+[nontrivial transitions]
+  Looooo@x->Looox, Loooooo@o->Loooooo, Loooooo@x->Loxxx, Loooox@o->Loxxxo, Loooox@x->Looxx, Looox@o->Loxxxo, Loooxx@x->Loxxx, Loooxxo@x->Loooox, Loooxxoox@o->Looxooxo, Loooxxoox@x->Loooxx, Looxo@x->Loxxx, Looxoox@x->Lxooxx, Looxooxo@x->Loxxx, Looxooxoo@x->Loooox, Looxx@x->Loxxx, Looxxo@x->Looox, Looxxoox@x->Looxx, Looxxooxo@x->Loxxx, Looxxooxoo@x->Looox, Loxo@x->Loxxx, Loxooxo@o->Loxxxoo, Loxooxox@o->Loxo, Loxooxoxx@x->Loxxx, Loxooxoxxo@x->Loxoox, Loxooxoxxoo@x->Loxooxox, Loxooxx@x->Lxxx, Loxooxxo@x->Loxooxox, Loxooxxoox@x->Loxooxx, Loxooxxooxo@o->Loxooxoxxoo, Loxooxxooxoxo@o->Loxoo, Loxooxxooxoxo@x->Loxooxox, Loxooxxooxoxx@x->Lxxx, Loxooxxooxoxxo@x->Loxooxxooxox, Loxooxxooxoxxoox@x->Loxooxxooxoxx, Loxooxxooxoxxooxo@x->Loxooxxooxox, Loxooxxooxoxxooxoo@x->Loxooxxooxox, Loxxoo@x->Lxox, Loxxox@x->Lxxooxx, Loxxoxo@o->Loxxxoo, Loxxoxo@x->Lxox, Loxxx@x->Loxxx, Loxxxo@x->Loxxx, Loxxxoo@x->Loxxx, Lxooxo@x->Loxxx, Lxooxoox@x->Loxxx, Lxooxooxo@x->Loxxx, Lxooxooxoo@x->Lxooxxoxxox, Lxooxx@x->Loxxx, Lxooxxoox@x->Lxooxx, Lxooxxooxo@x->Loxxx, Lxooxxooxoo@x->Lxooxxox, Lxooxxox@o->Loxxxo, Lxooxxoxx@x->Loxxx, Lxooxxoxxoox@o->Lxooxooxo, Lxooxxoxxoox@x->Lxooxxoxx, Lxooxxoxxox@o->Loxxxo, Lxooxxoxxox@x->Lxooxx, Lxox@x->Loxx, Lxoxo@x->Loxxx, Lxoxoo@x->Loxxox, Lxxo@x->Lxox, Lxxooxo@o->Loxxoo, Lxxooxoxo@o->Lxoxoo, Lxxooxoxo@x->Lxox, Lxxooxoxx@x->Lxxx, Lxxooxoxxo@x->Lxxooxox, Lxxooxoxxoox@x->Lxxooxoxx, Lxxooxoxxooxo@x->Lxxooxox, Lxxooxoxxooxoo@x->Lxxooxox, Lxxooxx@o->Lxxo, Lxxooxx@x->Lxxx, Lxxx@x->Lxxx, Lxxxo@x->Lxxx, Lxxxoo@x->Lxxx, Rooooooo@o->Rooooooo, Rooooooo@x->Lxxx, Roooooox@o->Lxxxo, Roooooox@x->Rxooxooxx, Roooooxo@x->Lxxx, Roooooxoox@o->Lxxxo, Roooooxoox@x->Roooxooxx, Roooooxx@x->Lxxx, Roooooxxo@x->Roooooox, Roooooxxoox@o->Rxooxooxooxo, Roooooxxoox@x->Roooooxx, Rooooxo@x->Lxxx, Rooooxooxo@o->Lxxxoo, Rooooxooxox@o->Rooooxo, Rooooxooxoxx@x->Lxxx, Rooooxooxoxxo@x->Rooooxoox, Rooooxooxoxxoo@x->Rooooxooxox, Rooooxooxx@x->Loxxx, Rooooxooxxo@x->Rooooxooxox, Rooooxooxxoox@x->Rooooxooxx, Rooooxooxxooxo@o->Rooooxooxoxxoo, Rooooxooxxooxoxo@o->Rooooxoo, Rooooxooxxooxoxo@x->Rooooxooxox, Rooooxooxxooxoxx@x->Loxxx, Rooooxooxxooxoxxo@x->Rooooxooxxooxox, Rooooxooxxooxoxxoox@x->Rooooxooxxooxoxx, Rooooxooxxooxoxxooxo@x->Rooooxooxxooxox, Rooooxooxxooxoxxooxoo@x->Rooooxooxxooxox, Rooooxx@x->Lxxx, Rooooxxoox@x->Rooooxx, Rooooxxooxo@x->Lxxx, Rooooxxooxoo@x->Rooooxxox, Rooooxxox@x->Roooxx, Rooooxxoxo@o->Lxxxoo, Rooooxxoxo@x->Rxooxox, Roooxo@x->Rxooxox, Roooxooxo@x->Lxxx, Roooxooxoo@x->Rooooox, Roooxooxx@x->Lxxx, Roooxooxxoox@x->Roooxooxx, Roooxooxxooxo@x->Lxxx, Roooxooxxooxoo@x->Roooxooxxox, Roooxooxxox@o->Lxxxo, Roooxooxxoxx@x->Lxxx, Roooxooxxoxxo@x->Roooooxoox, Roooxooxxoxxoox@o->Roooooxo, Roooxooxxoxxoox@x->Roooxooxxoxx, Roooxx@x->Loxxx, Roooxxoox@x->Roooxx, Roooxxooxo@x->Rxooxxooxox, Roooxxooxoo@x->Roooxxox, Roooxxox@o->Rxooxoxo, Roooxxox@x->Rooooxx, Rooxo@x->Lxxx, Rooxooxo@o->Lxxxoo, Rooxooxox@o->Rooxo, Rooxooxoxx@x->Lxxx, Rooxooxoxxo@x->Rooxoox, Rooxooxoxxoo@x->Rooxooxox, Rooxooxx@x->Loxxx, Rooxooxxo@x->Rooxooxox, Rooxooxxoox@x->Rooxooxx, Rooxooxxooxo@o->Rooxooxoxxoo, Rooxooxxooxoxo@o->Rooxoo, Rooxooxxooxoxo@x->Rooxooxox, Rooxooxxooxoxx@x->Loxxx, Rooxooxxooxoxxo@x->Rooxooxxooxox, Rooxooxxooxoxxoox@x->Rooxooxxooxoxx, Rooxooxxooxoxxooxo@x->Rooxooxxooxox, Rooxooxxooxoxxooxoo@x->Rooxooxxooxox, Rooxx@o->Rxxo, Rooxx@x->Lxxx, Roxooxo@x->Lxxx, Roxooxooxo@o->Lxxxoo, Roxooxooxox@o->Roxooxo, Roxooxooxoxx@x->Lxxx, Roxooxooxoxxo@x->Roxooxoox, Roxooxooxoxxoo@x->Roxooxooxox, Roxooxooxx@x->Loxxx, Roxooxooxxo@x->Roxooxooxox, Roxooxooxxoox@x->Roxooxooxx, Roxooxooxxooxo@o->Roxooxooxoxxoo, Roxooxooxxooxoxo@o->Roxooxoo, Roxooxooxxooxoxo@x->Roxooxooxox, Roxooxooxxooxoxx@x->Loxxx, Roxooxooxxooxoxxo@x->Roxooxooxxooxox, Roxooxooxxooxoxxoox@x->Roxooxooxxooxoxx, Roxooxooxxooxoxxooxo@x->Roxooxooxxooxox, Roxooxooxxooxoxxooxoo@x->Roxooxooxxooxox, Roxooxx@x->Lxxx, Roxooxxoo@x->Roxoxox, Roxooxxoxo@o->Lxxxoo, Roxooxxoxo@x->Roxoxox, Roxooxxoxx@x->Loxxx, Roxooxxoxxo@x->Roxoxox, Roxooxxoxxoox@x->Roxooxxoxx, Roxooxxoxxooxo@o->Roxooxxoo, Roxooxxoxxooxo@x->Roxoxxooxox, Roxoxoo@x->Rxxox, Roxoxox@x->Roxooxx, Roxoxoxo@x->Lxxx, Roxoxoxoo@x->Roxooxxox, Roxoxx@x->Loxxx, Roxoxxoox@x->Roxoxx, Roxoxxooxoo@x->Roxoxxox, Roxoxxooxoxo@o->Roxoxoxoo, Roxoxxooxoxo@x->Roxoxox, Roxoxxooxoxx@x->Loxxx, Roxoxxooxoxxo@x->Roxoxxooxox, Roxoxxooxoxxoox@x->Roxoxxooxoxx, Roxoxxooxoxxooxo@x->Roxoxxooxox, Roxoxxooxoxxooxoo@x->Roxoxxooxox, Roxoxxoxo@o->Roxoxoxoo, Roxoxxoxo@x->Rxxoox, Roxoxxoxx@x->Loxxx, Roxoxxoxxo@x->Roxox, Roxoxxoxxoox@x->Roxoxxoxx, Roxoxxoxxooxo@x->Roxxooxox, Roxoxxoxxooxoo@x->Roxox, Roxx@x->Loxxx, Roxxo@x->Rxxoox, Roxxoox@x->Roxx, Roxxooxo@o->Rxxoo, Roxxooxoxo@o->Roxoxoo, Roxxooxoxo@x->Rxxoox, Roxxooxoxx@x->Loxxx, Roxxooxoxxo@x->Roxxooxox, Roxxooxoxxoox@x->Roxxooxoxx, Roxxooxoxxooxo@x->Roxxooxox, Roxxooxoxxooxoo@x->Roxxooxox, Rxo@x->Lxxx, Rxooxooxo@x->Lxxx, Rxooxooxoox@x->Lxxx, Rxooxooxooxo@x->Lxxx, Rxooxooxooxoo@x->Roooooox, Rxooxooxx@x->Lxxx, Rxooxooxxoox@x->Rxooxooxx, Rxooxooxxooxo@x->Lxxx, Rxooxooxxooxoo@x->Rxooxooxxox, Rxooxooxxox@o->Lxxxo, Rxooxooxxox@x->Roooooxx, Rxooxoxo@x->Lxxx, Rxooxoxoo@x->Rxooxoxxox, Rxooxoxx@x->Lxxx, Rxooxoxxoo@x->Rxooxox, Rxooxoxxox@o->Rooooxxoxo, Rxooxoxxox@x->Rxooxx, Rxooxx@x->Loxxx, Rxooxxo@x->Rxooxox, Rxooxxoox@x->Rxooxx, Rxooxxooxo@o->Rxooxoxxoo, Rxooxxooxoxo@o->Rxooxoxoo, Rxooxxooxoxo@x->Rxooxox, Rxooxxooxoxx@x->Loxxx, Rxooxxooxoxxo@x->Rxooxxooxox, Rxooxxooxoxxoox@x->Rxooxxooxoxx, Rxooxxooxoxxooxo@x->Rxooxxooxox, Rxooxxooxoxxooxoo@x->Rxooxxooxox, Rxx@x->Lxxx, Rxxoox@x->Rooxx, Rxxooxo@o->Roxoxoo, Rxxooxo@x->Lxxx, Rxxox@x->Roxx, Rxxoxo@o->Lxxxoo, Rxxoxo@x->Rxxoox
+239 nontrivial transitions in total
+result: success (time 21.61s)
+
+----- S=[1, 2, 3]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[2, 3] (normal)
+states: 426
+equivalence class sizes (final states per SG): [154, 180]
+transitions: 698 (trivial 425, nontrivial 273)
+verified: True (search 24.01s + verify 0.31s)
+
+[all states]
+  SG=0: ['Loooo', 'Loooxooxox', 'Loooxooxoxoxoo', 'Looxoo', 'Looxooxoxo', 'Looxooxoxxo', 'Looxoxo', 'Looxoxoxoox', 'Looxoxoxooxx', 'Looxoxoxooxxo', 'Looxoxoxooxxoo', 'Looxoxoxooxxox', 'Looxoxoxooxxoxo', 'Looxoxoxooxxoxoo', 'Looxoxoxooxxoxoox', 'Looxoxx', 'Loxo', 'Loxox', 'Loxoxoxo', 'Loxoxoxoo', 'Loxoxoxxo', 'Loxxo', 'Lxooxox', 'Lxooxoxoxoo', 'Lxooxoxoxoox', 'Lxooxoxoxooxx', 'Lxooxoxoxooxxo', 'Lxooxoxoxooxxox', 'Lxooxoxoxooxxoxo', 'Lxooxoxoxooxxoxoo', 'Lxooxoxoxooxxoxoox', 'Lxooxoxx', 'Lxoxo', 'Lxoxoo', 'Lxoxoox', 'Lxoxooxx', 'Lxoxooxxo', 'Lxoxooxxox', 'Lxoxooxxoxo', 'Lxoxooxxoxoo', 'Lxoxooxxoxoox', 'Lxoxox', 'Lxoxoxx', 'Lxxx', 'Lxxxo', 'Lxxxoo', 'Roooo', 'Roooooo', 'Rooooooo', 'Roooooox', 'Rooooooxo', 'Rooooooxoo', 'Rooooooxoox', 'Rooooooxooxo', 'Rooooooxooxox', 'Rooooooxooxoxox', 'Rooooooxooxoxoxo', 'Rooooooxooxoxoxoo', 'Rooooooxooxoxx', 'Roooox', 'Rooooxoo', 'Rooooxoox', 'Rooooxoxoo', 'Rooooxoxox', 'Rooooxoxoxx', 'Rooooxx', 'Rooooxxo', 'Rooooxxoo', 'Rooooxxoox', 'Rooooxxox', 'Rooooxxoxoo', 'Rooooxxoxox', 'Rooooxxoxoxo', 'Rooooxxoxoxoo', 'Rooooxxoxoxoox', 'Roooxoo', 'Roooxoox', 'Roooxooxo', 'Roooxooxoox', 'Roooxox', 'Roooxoxoox', 'Roooxoxooxxoo', 'Roooxoxooxxoox', 'Roooxoxooxxox', 'Roooxoxooxxoxoo', 'Roooxoxooxxoxoox', 'Roooxoxoxoo', 'Roooxoxx', 'Roooxxoo', 'Roooxxox', 'Roooxxoxoox', 'Roooxxoxoxoo', 'Roooxxoxxoox', 'Roox', 'Rooxoo', 'Rooxoox', 'Rooxooxo', 'Rooxooxoo', 'Rooxooxoox', 'Rooxooxox', 'Rooxooxoxo', 'Rooxooxoxox', 'Rooxooxoxoxo', 'Rooxooxoxoxoo', 'Rooxooxoxoxooxxoo', 'Rooxooxoxoxooxxoox', 'Rooxoxo', 'Rooxoxoo', 'Roxo', 'Roxooxo', 'Roxooxoo', 'Roxooxoox', 'Roxooxooxo', 'Roxooxox', 'Roxooxoxoxo', 'Roxooxoxoxoo', 'Roxooxoxoxx', 'Roxooxoxoxxo', 'Roxooxoxx', 'Roxooxx', 'Roxooxxo', 'Roxooxxoo', 'Roxox', 'Rxoo', 'Rxooxoo', 'Rxooxoox', 'Rxooxooxo', 'Rxooxooxoo', 'Rxooxooxoox', 'Rxooxooxoxo', 'Rxooxooxoxox', 'Rxooxooxoxoxo', 'Rxooxooxoxoxooxxoo', 'Rxooxooxoxoxooxxoox', 'Rxooxox', 'Rxooxoxo', 'Rxooxoxooxxoox', 'Rxooxoxoxoo', 'Rxooxoxx', 'Rxooxoxxo', 'Rxooxoxxoox', 'Rxooxxoo', 'Rxooxxoox', 'Rxooxxoxo', 'Rxooxxoxxo', 'Rxooxxoxxoox', 'Rxoxo', 'Rxoxoo', 'Rxoxox', 'Rxoxoxooxxoo', 'Rxoxoxooxxoox', 'Rxxoo', 'Rxxoox', 'Rxxooxx']
+  SG=1: ['Looo', 'Looooo', 'Looox', 'Loooxo', 'Loooxoo', 'Loooxoox', 'Loooxooxo', 'Loooxooxoxo', 'Loooxooxoxox', 'Loooxooxoxoxo', 'Loooxooxoxx', 'Loooxooxoxxo', 'Loox', 'Looxo', 'Looxoox', 'Looxooxo', 'Looxooxox', 'Looxooxoxoo', 'Looxooxoxox', 'Looxooxoxoxo', 'Looxooxoxoxoo', 'Looxooxoxoxx', 'Looxooxoxx', 'Looxooxx', 'Looxooxxo', 'Looxooxxoo', 'Looxooxxoox', 'Looxox', 'Looxoxoo', 'Looxoxox', 'Looxoxoxo', 'Looxoxoxoo', 'Looxoxoxooxxoox', 'Loxoo', 'Loxoox', 'Loxooxo', 'Loxoxo', 'Loxoxoo', 'Loxoxox', 'Loxoxoxx', 'Loxoxx', 'Loxoxxo', 'Loxx', 'Loxxoo', 'Loxxoox', 'Loxxx', 'Loxxxo', 'Loxxxoo', 'Lxoo', 'Lxoox', 'Lxooxo', 'Lxooxoo', 'Lxooxoox', 'Lxooxoxo', 'Lxooxoxox', 'Lxooxoxoxo', 'Lxooxoxoxooxxoo', 'Lxooxoxoxooxxoox', 'Lxox', 'Lxoxooxxoo', 'Lxoxooxxoox', 'Lxxo', 'Lxxoo', 'Rooo', 'Rooooo', 'Rooooooxooxoxo', 'Rooooooxooxoxxo', 'Rooooxo', 'Rooooxooxo', 'Rooooxox', 'Rooooxoxo', 'Rooooxoxoxo', 'Rooooxoxoxoo', 'Rooooxoxoxoox', 'Rooooxoxoxxo', 'Rooooxoxx', 'Rooooxoxxo', 'Rooooxxoxo', 'Rooooxxoxx', 'Rooox', 'Roooxo', 'Roooxooxoo', 'Roooxoxo', 'Roooxoxoo', 'Roooxoxooxx', 'Roooxoxooxxo', 'Roooxoxooxxoxo', 'Roooxoxox', 'Roooxoxoxo', 'Roooxoxoxx', 'Roooxoxoxxo', 'Roooxoxxo', 'Roooxx', 'Roooxxo', 'Roooxxoox', 'Roooxxoxo', 'Roooxxoxoo', 'Roooxxoxox', 'Roooxxoxoxo', 'Roooxxoxoxoox', 'Roooxxoxx', 'Roooxxoxxo', 'Roooxxoxxoo', 'Rooxo', 'Rooxooxoxoxoox', 'Rooxooxoxoxooxx', 'Rooxooxoxoxooxxo', 'Rooxooxoxoxooxxox', 'Rooxooxoxoxooxxoxo', 'Rooxooxoxoxooxxoxoo', 'Rooxooxoxoxooxxoxoox', 'Rooxooxoxx', 'Rooxox', 'Rooxoxoox', 'Rooxoxooxx', 'Rooxoxooxxo', 'Rooxoxooxxoo', 'Rooxoxooxxoox', 'Rooxoxooxxox', 'Rooxoxooxxoxo', 'Rooxoxooxxoxoo', 'Rooxoxooxxoxoox', 'Rooxx', 'Roxoo', 'Roxoox', 'Roxooxoxo', 'Roxooxoxoo', 'Roxooxoxox', 'Roxooxoxxo', 'Roxooxxoox', 'Roxoxo', 'Roxoxoo', 'Rxoox', 'Rxooxo', 'Rxooxooxox', 'Rxooxooxoxoxoo', 'Rxooxooxoxoxoox', 'Rxooxooxoxoxooxx', 'Rxooxooxoxoxooxxo', 'Rxooxooxoxoxooxxox', 'Rxooxooxoxoxooxxoxo', 'Rxooxooxoxoxooxxoxoo', 'Rxooxooxoxoxooxxoxoox', 'Rxooxooxoxx', 'Rxooxoxoo', 'Rxooxoxoox', 'Rxooxoxooxx', 'Rxooxoxooxxo', 'Rxooxoxooxxoo', 'Rxooxoxooxxox', 'Rxooxoxooxxoxo', 'Rxooxoxooxxoxoo', 'Rxooxoxooxxoxoox', 'Rxooxoxox', 'Rxooxoxoxo', 'Rxooxoxoxx', 'Rxooxoxxoo', 'Rxooxx', 'Rxooxxo', 'Rxooxxox', 'Rxooxxoxoo', 'Rxooxxoxoox', 'Rxooxxoxox', 'Rxooxxoxoxo', 'Rxooxxoxoxoo', 'Rxooxxoxoxoox', 'Rxooxxoxx', 'Rxooxxoxxoo', 'Rxox', 'Rxoxoxo', 'Rxoxoxoo', 'Rxoxoxoox', 'Rxoxoxooxx', 'Rxoxoxooxxo', 'Rxoxoxooxxox', 'Rxoxoxooxxoxo', 'Rxoxoxooxxoxoo', 'Rxoxoxooxxoxoox', 'Rxoxx', 'Rxxo']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Loooxooo', 'Loooxooxoxoxooo', 'Looxooo', 'Looxooxoxooo', 'Looxooxoxoxooo', 'Looxooxxooo', 'Looxoxooo', 'Looxoxoxooo', 'Looxoxoxooxxooo', 'Looxoxoxooxxoxooo', 'Lox', 'Loxooo', 'Loxoxooo', 'Loxoxoxooo', 'Loxxooo', 'Loxxxooo', 'Lx', 'Lxo', 'Lxooo', 'Lxooxooo', 'Lxooxoxoxooo', 'Lxooxoxoxooxxooo', 'Lxooxoxoxooxxoxooo', 'Lxoxooo', 'Lxoxooxxooo', 'Lxoxooxxoxooo', 'Lxx', 'Lxxooo', 'Lxxxooo', 'R', 'Ro', 'Roo', 'Rooooooxooo', 'Rooooooxooxoxoxooo', 'Rooooxooo', 'Rooooxoxooo', 'Rooooxoxoxooo', 'Rooooxxooo', 'Rooooxxoxooo', 'Rooooxxoxoxooo', 'Roooxooo', 'Roooxooxooo', 'Roooxoxooo', 'Roooxoxooxxooo', 'Roooxoxooxxoxooo', 'Roooxoxoxooo', 'Roooxxooo', 'Roooxxoxooo', 'Roooxxoxoxooo', 'Roooxxoxxooo', 'Rooxooo', 'Rooxooxooo', 'Rooxooxoxoxooo', 'Rooxooxoxoxooxxooo', 'Rooxooxoxoxooxxoxooo', 'Rooxoxooo', 'Rooxoxooxxooo', 'Rooxoxooxxoxooo', 'Rox', 'Roxooo', 'Roxooxooo', 'Roxooxoxooo', 'Roxooxoxoxooo', 'Roxooxxooo', 'Roxoxooo', 'Rx', 'Rxo', 'Rxooo', 'Rxooxooo', 'Rxooxooxooo', 'Rxooxooxoxoxooo', 'Rxooxooxoxoxooxxooo', 'Rxooxooxoxoxooxxoxooo', 'Rxooxoxooo', 'Rxooxoxooxxooo', 'Rxooxoxooxxoxooo', 'Rxooxoxoxooo', 'Rxooxoxxooo', 'Rxooxxooo', 'Rxooxxoxooo', 'Rxooxxoxoxooo', 'Rxooxxoxxooo', 'Rxoxooo', 'Rxoxoxooo', 'Rxoxoxooxxooo', 'Rxoxoxooxxoxooo', 'Rxx', 'Rxxooo']
+
+[empty board (n = 1..21)]
+  value: ['P', 'L', 'L', 'N', 'P', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo']
+  L equivalence class period: (5, 1)
+  L outcome/SG period: (5, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo', 'Rooooooo']
+  R equivalence class period: (7, 1)
+  R outcome/SG period: (6, 1)
+
+[nontrivial transitions]
+  Loooo@x->Loxxx, Looooo@o->Looooo, Looooo@x->Loxxx, Looox@x->Loxxx, Loooxo@x->Loxxx, Loooxoox@x->Loxxx, Loooxooxo@o->Loxxxoo, Loooxooxoxo@o->Loooxoo, Loooxooxoxox@x->Loooxoox, Loooxooxoxoxo@x->Loooxooxox, Loooxooxoxoxoo@x->Loooxooxoxx, Loooxooxoxx@x->Loxxx, Loooxooxoxxo@o->Loxxxoo, Loooxooxoxxo@x->Loooxooxoxox, Loox@x->Loxxx, Looxooxo@o->Loxxxoo, Looxooxoxoo@x->Looxooxoxoxx, Looxooxoxoxo@x->Looxooxox, Looxooxoxoxoo@x->Looxooxoxx, Looxooxoxoxx@o->Looxooxo, Looxooxoxoxx@x->Loxxx, Looxooxoxx@x->Loxxx, Looxooxoxxo@o->Loxxxoo, Looxooxoxxo@x->Looxooxoxox, Looxooxx@x->Loxxx, Looxooxxo@x->Looxox, Looxooxxoox@o->Loxxxo, Looxooxxoox@x->Looxooxx, Looxoxoo@x->Looxooxx, Looxoxox@x->Looxooxx, Looxoxoxo@x->Looxox, Looxoxoxoox@o->Looxoxo, Looxoxoxooxx@x->Lxxx, Looxoxoxooxxoox@o->Looxooxxo, Looxoxoxooxxoox@x->Looxooxx, Looxoxoxooxxox@x->Looxoxoxooxx, Looxoxoxooxxoxo@x->Looxoxoxooxxox, Looxoxoxooxxoxoox@o->Looxoxoxooxxo, Looxoxoxooxxoxoox@x->Looxoxoxooxx, Looxoxx@o->Looxoxo, Looxoxx@x->Lxxx, Loxoox@x->Loxxx, Loxooxo@o->Loxoxoo, Loxooxo@x->Loxxx, Loxoxoo@x->Loxoxoxx, Loxoxoxo@x->Loxox, Loxoxoxoo@x->Loxoxx, Loxoxoxx@x->Loxxx, Loxoxoxxo@o->Loxxxoo, Loxoxoxxo@x->Loxox, Loxoxx@x->Loxxx, Loxoxxo@o->Loxxxoo, Loxoxxo@x->Loxoxox, Loxxo@x->Lxoxox, Loxxoox@o->Loxxxo, Loxxoox@x->Loxx, Loxxx@x->Loxxx, Loxxxo@x->Loxxx, Loxxxoo@x->Loxxx, Lxoox@x->Loxxx, Lxooxoox@o->Loxxxo, Lxooxoox@x->Lxoox, Lxooxoxo@o->Lxoo, Lxooxoxox@x->Lxoox, Lxooxoxoxo@x->Lxooxox, Lxooxoxoxoox@o->Lxooxoxo, Lxooxoxoxooxx@x->Lxxx, Lxooxoxoxooxxoox@o->Lxooxo, Lxooxoxoxooxxoox@x->Lxoox, Lxooxoxoxooxxox@x->Lxooxoxoxooxx, Lxooxoxoxooxxoxo@x->Lxooxoxoxooxxox, Lxooxoxoxooxxoxoox@o->Lxooxoxoxooxxo, Lxooxoxoxooxxoxoox@x->Lxooxoxoxooxx, Lxooxoxx@o->Lxooxoxo, Lxooxoxx@x->Lxxx, Lxox@x->Loxx, Lxoxoox@o->Lxxo, Lxoxooxx@x->Lxxx, Lxoxooxxoox@o->Loxxo, Lxoxooxxoox@x->Loxx, Lxoxooxxox@x->Lxoxooxx, Lxoxooxxoxo@x->Lxoxooxxox, Lxoxooxxoxoox@o->Lxoxooxxo, Lxoxooxxoxoox@x->Lxoxooxx, Lxoxox@o->Lxxo, Lxoxoxx@o->Lxxo, Lxoxoxx@x->Lxxx, Lxxo@x->Lxox, Lxxoo@x->Loxx, Lxxx@x->Lxxx, Lxxxo@x->Lxxx, Lxxxoo@x->Lxxx, Rooooo@x->Rooxoox, Rooooooo@o->Rooooooo, Rooooooo@x->Lxxx, Roooooox@x->Lxxx, Rooooooxo@x->Lxxx, Rooooooxoox@x->Lxxx, Rooooooxooxo@o->Lxxxoo, Rooooooxooxoxo@o->Rooooooxoo, Rooooooxooxoxox@x->Rooooooxoox, Rooooooxooxoxoxo@x->Rooooooxooxox, Rooooooxooxoxoxoo@x->Rooooooxooxoxx, Rooooooxooxoxx@x->Lxxx, Rooooooxooxoxxo@o->Lxxxoo, Rooooooxooxoxxo@x->Rooooooxooxoxox, Rooooxoox@x->Rxxooxx, Rooooxooxo@o->Rooooooxoo, Rooooxooxo@x->Roxooxoxox, Rooooxoxoo@x->Rooooxoxoxx, Rooooxoxoxo@x->Rooooxox, Rooooxoxoxoox@o->Rooooxoxxo, Rooooxoxoxoox@x->Rxoxoxooxx, Rooooxoxoxx@x->Lxxx, Rooooxoxoxxo@o->Rxxoo, Rooooxoxoxxo@x->Rooooxox, Rooooxoxx@x->Loxxx, Rooooxoxxo@o->Rxoxoo, Rooooxoxxo@x->Rooooxoxox, Rooooxx@x->Lxxx, Rooooxxoox@o->Lxxxo, Rooooxxoox@x->Rooooxx, Rooooxxoxoo@x->Rooooxx, Rooooxxoxox@x->Rooooxx, Rooooxxoxoxo@x->Rooooxxox, Rooooxxoxoxoox@o->Rooooxxoxo, Rooooxxoxoxoox@x->Roooxoxooxx, Rooooxxoxx@o->Rooooxxoxo, Rooooxxoxx@x->Loxxx, Roooxoox@x->Lxxx, Roooxooxo@x->Rooooxxox, Roooxooxoox@o->Roxooxoxoxxo, Roooxooxoox@x->Rooooxx, Roooxoxoox@o->Roooxoxoxxo, Roooxoxooxx@x->Loxxx, Roooxoxooxxoox@o->Rooooxxo, Roooxoxooxxoox@x->Rooooxx, Roooxoxooxxox@x->Roooxoxooxx, Roooxoxooxxoxo@x->Roooxoxooxxox, Roooxoxooxxoxoox@o->Roooxoxooxxo, Roooxoxooxxoxoox@x->Roooxoxooxx, Roooxoxoxo@x->Roooxox, Roooxoxoxoo@x->Roooxoxx, Roooxoxoxx@x->Loxxx, Roooxoxoxxo@o->Rooooxxoxoo, Roooxoxoxxo@x->Roooxox, Roooxoxx@x->Lxxx, Roooxoxxo@o->Rooooxxoo, Roooxoxxo@x->Roooxoxox, Roooxx@x->Loxxx, Roooxxoox@o->Rooooxxo, Roooxxoox@x->Roxooxx, Roooxxoxoox@o->Roooxxo, Roooxxoxoox@x->Roooxoxooxx, Roooxxoxox@x->Roooxx, Roooxxoxoxo@x->Roooxxox, Roooxxoxoxoox@o->Roooxxoxxo, Roooxxoxoxoox@x->Rooxoxooxx, Roooxxoxx@x->Loxxx, Roooxxoxxo@x->Roooxxoxox, Roooxxoxxoox@o->Roxooxxo, Roooxxoxxoox@x->Rooooxx, Rooxoox@x->Lxxx, Rooxooxoox@o->Lxxxo, Rooxooxoox@x->Rooxoox, Rooxooxoxo@o->Rooxoo, Rooxooxoxox@x->Rooxoox, Rooxooxoxoxo@x->Rooxooxox, Rooxooxoxoxoox@o->Rooxooxoxo, Rooxooxoxoxooxx@x->Loxxx, Rooxooxoxoxooxxoox@o->Rooxooxo, Rooxooxoxoxooxxoox@x->Rooxoox, Rooxooxoxoxooxxox@x->Rooxooxoxoxooxx, Rooxooxoxoxooxxoxo@x->Rooxooxoxoxooxxox, Rooxooxoxoxooxxoxoox@o->Rooxooxoxoxooxxo, Rooxooxoxoxooxxoxoox@x->Rooxooxoxoxooxx, Rooxooxoxx@o->Rooxooxoxo, Rooxooxoxx@x->Loxxx, Rooxox@x->Roxooxx, Rooxoxo@x->Roxox, Rooxoxoox@o->Roxoxo, Rooxoxooxx@x->Loxxx, Rooxoxooxxoox@o->Roxooxxo, Rooxoxooxxoox@x->Roxooxx, Rooxoxooxxox@x->Rooxoxooxx, Rooxoxooxxoxo@x->Rooxoxooxxox, Rooxoxooxxoxoox@o->Rooxoxooxxo, Rooxoxooxxoxoox@x->Rooxoxooxx, Rooxx@o->Roxoxo, Rooxx@x->Loxxx, Rox@x->Lxxx, Roxooxoox@x->Lxxx, Roxooxooxo@o->Roxooxoxoo, Roxooxooxo@x->Lxxx, Roxooxoxoo@x->Roxooxoxoxx, Roxooxoxoxo@x->Roxooxox, Roxooxoxoxoo@x->Roxooxoxx, Roxooxoxoxx@x->Lxxx, Roxooxoxoxxo@o->Lxxxoo, Roxooxoxoxxo@x->Roxooxox, Roxooxoxx@x->Lxxx, Roxooxoxxo@o->Lxxxoo, Roxooxoxxo@x->Roxooxoxox, Roxooxx@x->Lxxx, Roxooxxo@x->Roxox, Roxooxxoox@o->Lxxxo, Roxooxxoox@x->Roxooxx, Roxox@x->Rooxx, Roxoxo@x->Rooxox, Roxoxoo@x->Roxooxx, Rxooxoox@x->Lxxx, Rxooxooxoox@o->Lxxxo, Rxooxooxoox@x->Rxooxoox, Rxooxooxoxo@o->Rxooxoo, Rxooxooxoxox@x->Rxooxoox, Rxooxooxoxoxo@x->Rxooxooxox, Rxooxooxoxoxoox@o->Rxooxooxoxo, Rxooxooxoxoxooxx@x->Loxxx, Rxooxooxoxoxooxxoox@o->Rxooxooxo, Rxooxooxoxoxooxxoox@x->Rxooxoox, Rxooxooxoxoxooxxox@x->Rxooxooxoxoxooxx, Rxooxooxoxoxooxxoxo@x->Rxooxooxoxoxooxxox, Rxooxooxoxoxooxxoxoox@o->Rxooxooxoxoxooxxo, Rxooxooxoxoxooxxoxoox@x->Rxooxooxoxoxooxx, Rxooxooxoxx@o->Rxooxooxoxo, Rxooxooxoxx@x->Loxxx, Rxooxoxoox@o->Rxooxoxoxo, Rxooxoxooxx@x->Loxxx, Rxooxoxooxxoox@o->Rxooxoxxo, Rxooxoxooxxoox@x->Rxooxoxx, Rxooxoxooxxox@x->Rxooxoxooxx, Rxooxoxooxxoxo@x->Rxooxoxooxxox, Rxooxoxooxxoxoox@o->Rxooxoxooxxo, Rxooxoxooxxoxoox@x->Rxooxoxooxx, Rxooxoxoxo@x->Rxooxox, Rxooxoxoxoo@x->Rxooxoxx, Rxooxoxoxx@o->Rxooxoxoxo, Rxooxoxoxx@x->Loxxx, Rxooxoxx@x->Lxxx, Rxooxoxxo@x->Rxooxoxox, Rxooxoxxoox@o->Lxxxo, Rxooxoxxoox@x->Rxooxoxx, Rxooxx@x->Loxxx, Rxooxxoox@o->Rxooxoxxo, Rxooxxoox@x->Rxxooxx, Rxooxxoxoox@o->Rxooxxo, Rxooxxoxoox@x->Rxooxoxooxx, Rxooxxoxox@x->Rxooxx, Rxooxxoxoxo@x->Rxooxxox, Rxooxxoxoxoox@o->Rxooxxoxxo, Rxooxxoxoxoox@x->Rxoxoxooxx, Rxooxxoxx@x->Loxxx, Rxooxxoxxo@x->Rxooxxoxox, Rxooxxoxxoox@o->Rxxo, Rxooxxoxxoox@x->Rxooxoxx, Rxoxoo@x->Rxxooxx, Rxoxox@x->Rxxooxx, Rxoxoxo@x->Rxox, Rxoxoxoox@o->Rxoxo, Rxoxoxooxx@x->Loxxx, Rxoxoxooxxoox@o->Rxxo, Rxoxoxooxxoox@x->Rxxooxx, Rxoxoxooxxox@x->Rxoxoxooxx, Rxoxoxooxxoxo@x->Rxoxoxooxxox, Rxoxoxooxxoxoox@o->Rxoxoxooxxo, Rxoxoxooxxoxoox@x->Rxoxoxooxx, Rxoxx@o->Rxoxo, Rxoxx@x->Loxxx, Rxx@x->Lxxx, Rxxo@x->Rxox, Rxxoox@o->Lxxxo, Rxxooxx@o->Rxxo, Rxxooxx@x->Lxxx
+273 nontrivial transitions in total
+result: success (time 24.32s)
+
+----- S=[1, 2, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2, 3] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 52.58s)
+
+----- S=[1, 4]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 4] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 46.27s)
+
+----- S=[1, 4]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 4] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 51.77s)
+
+----- S=[1, 4]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 4] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 55.99s)
+
+----- S=[1, 4]:[1, 2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 4] S_R=[1, 2, 3] (normal)
+result: not found (state/record overflow, time 60.40s)
+
+----- S=[1, 4] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 4] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 49.45s)
+
+----- S=[2, 4]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 4] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 54.21s)
+
+----- S=[2, 4]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 4] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 55.25s)
+
+----- S=[2, 4]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 4] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 64.23s)
+
+----- S=[2, 4]:[1, 2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 4] S_R=[1, 2, 3] (normal)
+result: not found (state/record overflow, time 65.41s)
+
+----- S=[2, 4]:[1, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 4] S_R=[1, 4] (normal)
+result: not found (state/record overflow, time 59.68s)
+
+----- S=[2, 4] -----
+
+======================================================================
+Game: Kotzig's nim S=[2, 4] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 51.28s)
+
+----- S=[1, 2, 4]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 4] S_R=[1, 2] (normal)
+states: 229
+equivalence class sizes (final states per SG): [81, 91]
+transitions: 406 (trivial 228, nontrivial 178)
+verified: True (search 18.44s + verify 0.25s)
+
+[all states]
+  SG=0: ['Looooxoxxo', 'Looooxoxxx', 'Loooxxo', 'Loooxxx', 'Loooxxxooo', 'Loooxxxoooxoo', 'Looxoo', 'Lxoox', 'Lxooxoo', 'Lxooxx', 'Lxooxxo', 'Lxooxxooo', 'Lxooxxx', 'Lxxooox', 'Lxxoooxx', 'Lxxoooxxo', 'Lxxoooxxx', 'Lxxoooxxxooox', 'Lxxxoo', 'Lxxxooo', 'Lxxxooox', 'Lxxxoooxo', 'Lxxxoooxoo', 'Lxxxoxo', 'Lxxxx', 'Roooo', 'Rooooo', 'Roooooo', 'Roooooxo', 'Roooooxoo', 'Roooooxx', 'Roooooxxxo', 'Roooooxxxoo', 'Roooooxxxooo', 'Roooooxxxoooxo', 'Roooooxxxoooxoo', 'Roooox', 'Rooooxo', 'Rooooxoo', 'Rooooxooo', 'Rooooxxoo', 'Rooooxxooo', 'Rooooxxxo', 'Rooooxxxoo', 'Rooooxxxooo', 'Rooooxxxooox', 'Rooooxxxoooxo', 'Rooooxxxoooxoo', 'Rooooxxxox', 'Rooooxxxoxo', 'Rooooxxxoxoo', 'Rooox', 'Roooxo', 'Roooxoo', 'Roooxoxo', 'Roooxoxoo', 'Rooxoo', 'Rooxooo', 'Rooxooxoo', 'Rooxooxx', 'Rooxooxxooo', 'Rooxx', 'Rooxxoo', 'Rooxxooo', 'Rooxxoooxo', 'Rooxxoooxoo', 'Rooxxoox', 'Rooxxooxo', 'Rooxxxoo', 'Rooxxxoooxo', 'Rooxxxox', 'Rooxxxoxo', 'Roxooo', 'Roxxoo', 'Roxxxo', 'Rxooo', 'Rxoox', 'Rxooxoo', 'Rxoxo', 'Rxxoo', 'Rxxxo']
+  SG=1: ['Loooo', 'Looooo', 'Loooooo', 'Loooox', 'Looooxo', 'Looooxoo', 'Looooxox', 'Looooxoxo', 'Looooxoxoo', 'Looooxoxooo', 'Looooxoxx', 'Looooxoxxoo', 'Looooxoxxooo', 'Looooxoxxxo', 'Looooxoxxxoo', 'Looooxoxxxooo', 'Looooxoxxxooox', 'Looooxoxxxoooxo', 'Looooxoxxxoooxoo', 'Looox', 'Loooxo', 'Loooxoo', 'Loooxooo', 'Loooxx', 'Loooxxoo', 'Loooxxooo', 'Loooxxxo', 'Loooxxxoo', 'Loooxxxooox', 'Loooxxxoooxo', 'Loooxxxox', 'Loooxxxoxo', 'Loooxxxoxoo', 'Looxo', 'Looxoox', 'Loxoo', 'Loxooo', 'Lxooo', 'Lxooxo', 'Lxooxooo', 'Lxooxxoo', 'Lxoxo', 'Lxoxoo', 'Lxoxx', 'Lxxoo', 'Lxxooo', 'Lxxoooxo', 'Lxxoooxoo', 'Lxxoooxxxo', 'Lxxoooxxxoo', 'Lxxoooxxxooo', 'Lxxoooxxxoooxo', 'Lxxoooxxxoooxoo', 'Lxxoox', 'Lxxooxo', 'Lxxxo', 'Lxxxox', 'Lxxxoxoo', 'Rooooox', 'Roooooxxx', 'Roooooxxxooox', 'Rooooxx', 'Rooooxxo', 'Rooooxxx', 'Roooxox', 'Rooxo', 'Rooxoox', 'Rooxooxo', 'Rooxooxooo', 'Rooxooxxo', 'Rooxooxxoo', 'Rooxxo', 'Rooxxooox', 'Rooxxx', 'Rooxxxo', 'Rooxxxooo', 'Rooxxxooox', 'Rooxxxoooxoo', 'Rooxxxoxoo', 'Roxoo', 'Roxoox', 'Roxxo', 'Roxxooo', 'Roxxx', 'Roxxxoo', 'Roxxxooo', 'Roxxxooox', 'Roxxxoooxo', 'Roxxxoooxoo', 'Rxooxo', 'Rxoxx']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Looo', 'Looooxoxoooo', 'Looooxoxxoooo', 'Looooxoxxxoooo', 'Loooxoooo', 'Loooxxoooo', 'Loooxxxoooo', 'Loox', 'Lox', 'Loxo', 'Loxoooo', 'Loxx', 'Lx', 'Lxo', 'Lxoo', 'Lxoooo', 'Lxooxoooo', 'Lxooxxoooo', 'Lxox', 'Lxx', 'Lxxo', 'Lxxoooo', 'Lxxoooxxxoooo', 'Lxxx', 'Lxxxoooo', 'R', 'Ro', 'Roo', 'Rooo', 'Roooooxxxoooo', 'Rooooxoooo', 'Rooooxxoooo', 'Rooooxxxoooo', 'Roox', 'Rooxoooo', 'Rooxooxoooo', 'Rooxooxxoooo', 'Rooxxoooo', 'Rooxxxoooo', 'Rox', 'Roxo', 'Roxoooo', 'Roxx', 'Roxxoooo', 'Roxxxoooo', 'Rx', 'Rxo', 'Rxoo', 'Rxoooo', 'Rxox', 'Rxx', 'Rxxo', 'Rxxx']
+
+[empty board (n = 1..20)]
+  value: ['P', 'N', 'P', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Loooooo', 'Loooo', 'Looooo', 'Loooooo', 'Loooo', 'Looooo', 'Loooooo', 'Loooo', 'Looooo', 'Loooooo', 'Loooo', 'Looooo', 'Loooooo', 'Loooo']
+  L equivalence class period: (4, 3)
+  L outcome/SG period: (3, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Roooo', 'Rooooo', 'Roooooo', 'Roooo', 'Rooooo', 'Roooooo', 'Roooo', 'Rooooo', 'Roooooo', 'Roooo', 'Rooooo', 'Roooooo', 'Roooo']
+  R equivalence class period: (4, 3)
+  R outcome/SG period: (4, 1)
+
+[nontrivial transitions]
+  Looooo@x->Lxoxx, Loooooo@o->Loooo, Loooooo@x->Looooxox, Loooox@x->Lxoxx, Looooxoo@o->Loxooo, Looooxoo@x->Loooox, Looooxoxo@x->Lxoxx, Looooxoxoo@x->Looooxox, Looooxoxooo@x->Loooox, Looooxoxxo@x->Lxxxx, Looooxoxxoo@x->Loooox, Looooxoxxooo@x->Looooxox, Looooxoxxx@x->Lxxxx, Looooxoxxxo@x->Loooox, Looooxoxxxoo@x->Looooxox, Looooxoxxxooox@x->Looooxoxx, Looooxoxxxoooxo@x->Looooxox, Looooxoxxxoooxoo@o->Looooxoxooo, Looooxoxxxoooxoo@x->Looooxoxxxooox, Loooxo@x->Lxoxx, Loooxoo@x->Looox, Loooxooo@x->Loooxxxox, Loooxxo@x->Lxxxx, Loooxxoo@x->Loooxxxox, Loooxxooo@x->Looox, Loooxxx@x->Lxxxx, Loooxxxoo@x->Looox, Loooxxxooox@x->Loooxx, Loooxxxoooxo@x->Looox, Loooxxxoooxoo@o->Loooxooo, Loooxxxoooxoo@x->Loooxxxooox, Loooxxxox@x->Lxoxx, Loooxxxoxo@x->Looox, Loooxxxoxoo@o->Loxooo, Loooxxxoxoo@x->Loooxxxox, Loox@x->Lxoxx, Looxo@x->Lxoxx, Looxoo@o->Loxooo, Looxoox@o->Looxo, Looxoox@x->Lxoxx, Loxo@x->Lxoox, Loxoo@x->Lxxoox, Loxooo@x->Lxoxx, Loxx@o->Lxoxo, Loxx@x->Lxoxx, Lxooo@x->Lxxoox, Lxooxo@x->Lxoxx, Lxooxoo@x->Lxoox, Lxooxooo@x->Lxxxox, Lxooxxo@x->Lxxxx, Lxooxxoo@x->Lxxxox, Lxooxxooo@x->Lxoox, Lxooxxx@o->Lxxxo, Lxooxxx@x->Lxxxx, Lxoxo@x->Lxoxx, Lxoxoo@o->Loxooo, Lxoxoo@x->Lxoxx, Lxoxx@o->Lxoxo, Lxoxx@x->Lxoxx, Lxxo@x->Lxxxx, Lxxoooxo@x->Lxoxx, Lxxoooxoo@o->Lxooo, Lxxoooxoo@x->Lxxooox, Lxxoooxxo@o->Lxxoo, Lxxoooxxo@x->Lxxxx, Lxxoooxxx@x->Lxxxx, Lxxoooxxxo@x->Lxxoox, Lxxoooxxxoo@x->Lxxooox, Lxxoooxxxooox@x->Lxxoooxx, Lxxoooxxxoooxo@x->Lxxooox, Lxxoooxxxoooxoo@o->Lxooo, Lxxoooxxxoooxoo@x->Lxxoooxxxooox, Lxxoox@x->Lxoxx, Lxxooxo@o->Loxoo, Lxxooxo@x->Lxxooox, Lxxxoo@x->Lxoox, Lxxxooox@x->Lxooxx, Lxxxoooxo@x->Lxoox, Lxxxoooxoo@o->Lxooxooo, Lxxxoooxoo@x->Lxxxooox, Lxxxox@x->Lxoxx, Lxxxoxo@x->Lxoox, Lxxxoxoo@o->Loxooo, Lxxxoxoo@x->Lxxxox, Lxxxx@o->Rxxxo, Lxxxx@x->Lxxxx, Roooooo@o->Roooo, Roooooo@x->Rooxxoox, Roooooxo@x->Roooox, Roooooxoo@o->Rooxooo, Roooooxoo@x->Rooooox, Roooooxx@o->Rooxxo, Roooooxxx@x->Lxoxx, Roooooxxxo@x->Rooxxoox, Roooooxxxoo@x->Rooxxooox, Roooooxxxooox@x->Roooooxx, Roooooxxxoooxo@x->Rooxxooox, Roooooxxxoooxoo@o->Rooxooo, Roooooxxxoooxoo@x->Roooooxxxooox, Rooooxo@x->Lxxxx, Rooooxoo@x->Roooox, Rooooxooo@x->Rooooxxxox, Rooooxxo@x->Lxoxx, Rooooxxoo@x->Rooooxxxox, Rooooxxooo@x->Roooox, Rooooxxx@x->Lxoxx, Rooooxxxoo@x->Roooox, Rooooxxxooox@x->Rooooxx, Rooooxxxoooxo@x->Roooox, Rooooxxxoooxoo@o->Rooooxooo, Rooooxxxoooxoo@x->Rooooxxxooox, Rooooxxxox@x->Lxxxx, Rooooxxxoxo@x->Roooox, Rooooxxxoxoo@o->Rxooo, Rooooxxxoxoo@x->Rooooxxxox, Rooox@x->Lxxxx, Roooxoo@o->Rxooo, Roooxoo@x->Rooxxoox, Roooxox@x->Rooxooxx, Roooxoxo@x->Lxxxx, Roooxoxoo@o->Rooxooxooo, Roooxoxoo@x->Roooxox, Rooxo@x->Roxoox, Rooxooo@x->Rooxxoox, Rooxooxo@x->Roxoox, Rooxooxoo@x->Rooxoox, Rooxooxooo@x->Rooxxxox, Rooxooxx@x->Rooxxx, Rooxooxxo@x->Lxoxx, Rooxooxxoo@x->Rooxxxox, Rooxooxxooo@x->Roooxox, Rooxxo@x->Lxoxx, Rooxxooox@x->Roooooxx, Rooxxoooxo@x->Lxxxx, Rooxxoooxoo@o->Rooxooo, Rooxxoooxoo@x->Rooxxooox, Rooxxoox@x->Lxxxx, Rooxxooxo@o->Roooxoo, Rooxxooxo@x->Rooxxooox, Rooxxx@x->Lxoxx, Rooxxxoo@x->Roooxox, Rooxxxooox@x->Rooxooxx, Rooxxxoooxo@x->Roooxox, Rooxxxoooxoo@o->Rooxooxooo, Rooxxxoooxoo@x->Rooxxxooox, Rooxxxox@x->Lxxxx, Rooxxxoxo@x->Roooxox, Rooxxxoxoo@o->Rxooo, Rooxxxoxoo@x->Rooxxxox, Roxo@x->Lxxxx, Roxooo@x->Rxoox, Roxoox@o->Rxoxo, Roxoox@x->Rxoxx, Roxxo@x->Lxoxx, Roxxoo@x->Rxoox, Roxxooo@x->Roxoox, Roxxx@x->Lxoxx, Roxxxo@x->Rxoox, Roxxxoo@x->Roxoox, Roxxxooox@x->Rxoxx, Roxxxoooxo@x->Roxoox, Roxxxoooxoo@o->Roxooo, Roxxxoooxoo@x->Roxxxooox, Rxooo@x->Lxxxx, Rxoox@x->Lxxxx, Rxooxo@x->Roxoox, Rxooxoo@o->Rxooo, Rxooxoo@x->Rxoox, Rxoxo@o->Roxoo, Rxoxo@x->Lxxxx, Rxoxx@o->Roxxo, Rxoxx@x->Roxxx, Rxxo@x->Lxxxx, Rxxoo@o->Rxooo, Rxxoo@x->Lxxxx, Rxxx@x->Lxxxx, Rxxxo@o->Rxxoo, Rxxxo@x->Lxxxx
+178 nontrivial transitions in total
+result: success (time 18.69s)
+
+----- S=[1, 2, 4]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 4] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 56.02s)
+
+----- S=[1, 2, 4]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 4] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 62.70s)
+
+----- S=[1, 2, 4]:[1, 2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 4] S_R=[1, 2, 3] (normal)
+result: not found (state/record overflow, time 65.65s)
+
+----- S=[1, 2, 4]:[1, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 4] S_R=[1, 4] (normal)
+result: not found (state/record overflow, time 59.43s)
+
+----- S=[1, 2, 4]:[2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 4] S_R=[2, 4] (normal)
+result: not found (state/record overflow, time 63.22s)
+
+----- S=[1, 2, 4] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2, 4] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 65.97s)
+
+----- S=[3, 4]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[3, 4] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 49.74s)
+
+----- S=[3, 4]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[3, 4] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 57.17s)
+
+----- S=[3, 4]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[3, 4] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 53.52s)
+
+----- S=[3, 4]:[1, 2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[3, 4] S_R=[1, 2, 3] (normal)
+result: not found (state/record overflow, time 65.06s)
+
+----- S=[3, 4]:[1, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[3, 4] S_R=[1, 4] (normal)
+result: not found (state/record overflow, time 70.80s)
+
+----- S=[3, 4]:[2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[3, 4] S_R=[2, 4] (normal)
+result: not found (state/record overflow, time 70.27s)
+
+----- S=[3, 4]:[1, 2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[3, 4] S_R=[1, 2, 4] (normal)
+result: not found (state/record overflow, time 91.50s)
+
+----- S=[3, 4] -----
+
+======================================================================
+Game: Kotzig's nim S=[3, 4] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 53.20s)
+
+----- S=[1, 3, 4]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 50.88s)
+
+----- S=[1, 3, 4]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 48.26s)
+
+----- S=[1, 3, 4]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 68.49s)
+
+----- S=[1, 3, 4]:[1, 2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[1, 2, 3] (normal)
+result: not found (state/record overflow, time 81.45s)
+
+----- S=[1, 3, 4]:[1, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[1, 4] (normal)
+result: not found (state/record overflow, time 66.62s)
+
+----- S=[1, 3, 4]:[2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[2, 4] (normal)
+result: not found (state/record overflow, time 74.25s)
+
+----- S=[1, 3, 4]:[1, 2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[1, 2, 4] (normal)
+result: not found (state/record overflow, time 103.53s)
+
+----- S=[1, 3, 4]:[3, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3, 4] S_R=[3, 4] (normal)
+result: not found (state/record overflow, time 71.01s)
+
+----- S=[1, 3, 4] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 3, 4] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 77.24s)
+
+----- S=[2, 3, 4]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[1, 2] (normal)
+states: 363
+equivalence class sizes (final states per SG): [137, 149]
+transitions: 634 (trivial 362, nontrivial 272)
+verified: True (search 36.45s + verify 0.52s)
+
+[all states]
+  SG=0: ['Loooooxoxooxx', 'Looxooxx', 'Looxooxxx', 'Looxooxxxo', 'Looxooxxxooxo', 'Looxooxxxooxx', 'Looxooxxxooxxo', 'Looxooxxxoxooo', 'Loxoooxx', 'Loxoooxxoxoxxx', 'Loxxo', 'Loxxooxxo', 'Loxxooxxx', 'Lxoxooxx', 'Lxoxooxxx', 'Lxxooox', 'Lxxoooxx', 'Lxxoooxxoxoo', 'Lxxoooxxx', 'Lxxoooxxxooo', 'Lxxoxo', 'Lxxoxoo', 'Lxxxoo', 'Lxxxooo', 'Lxxxoox', 'Lxxxooxoxoo', 'Lxxxooxx', 'Lxxxooxxooo', 'Lxxxooxxx', 'Lxxxx', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Roooox', 'Rooooxo', 'Rooooxoo', 'Rooooxoox', 'Rooooxooxo', 'Rooooxooxxo', 'Rooooxooxxoo', 'Rooooxooxxooo', 'Roooxo', 'Roooxoo', 'Roooxooo', 'Roooxooox', 'Roooxoooxo', 'Roooxoooxox', 'Roooxoooxoxo', 'Roooxoooxoxoo', 'Roooxoooxx', 'Roooxoooxxo', 'Roooxoooxxoo', 'Roooxoooxxox', 'Roooxoooxxoxo', 'Roooxoooxxoxoo', 'Roooxoooxxoxooo', 'Roooxoooxxxo', 'Roooxoooxxxoo', 'Roooxoooxxxooo', 'Roooxooxo', 'Roooxooxox', 'Roooxooxoxo', 'Roooxooxoxoo', 'Roooxooxxo', 'Roooxooxxoo', 'Roooxooxxooo', 'Rooxo', 'Rooxoo', 'Rooxooo', 'Rooxoooxxo', 'Rooxoooxxoo', 'Rooxoooxxooo', 'Rooxoooxxoooxo', 'Rooxoooxxoooxox', 'Rooxoooxxoooxoxo', 'Rooxoooxxoooxoxoo', 'Rooxox', 'Rooxoxo', 'Rooxoxoo', 'Rooxoxooo', 'Rooxxoo', 'Rooxxooo', 'Rooxxoox', 'Rooxxooxo', 'Rooxxooxox', 'Rooxxooxoxo', 'Rooxxooxoxoo', 'Rooxxooxxo', 'Rooxxooxxoo', 'Rooxxooxxooo', 'Rooxxooxxxo', 'Rooxxox', 'Rooxxoxo', 'Rooxxoxoo', 'Rooxxoxooo', 'Rooxxoxox', 'Rooxxoxoxo', 'Rooxxoxoxox', 'Rooxxoxoxoxo', 'Rooxxoxoxoxoo', 'Rooxxoxoxxoo', 'Rooxxoxoxxooo', 'Rooxxoxoxxxoo', 'Rooxxoxoxxxooo', 'Roxox', 'Roxoxo', 'Roxoxoo', 'Roxoxooxo', 'Roxoxooxxo', 'Roxoxooxxoo', 'Roxoxooxxooo', 'Roxxo', 'Roxxoo', 'Roxxox', 'Roxxoxooo', 'Roxxxo', 'Rxooo', 'Rxooox', 'Rxoooxo', 'Rxoooxooxo', 'Rxooxo', 'Rxooxoo', 'Rxooxoooxxo', 'Rxooxoooxxoo', 'Rxooxox', 'Rxooxoxo', 'Rxooxoxooo', 'Rxooxxo', 'Rxooxxoo', 'Rxoxo', 'Rxoxox', 'Rxoxoxo', 'Rxxoo', 'Rxxooo', 'Rxxxo']
+  SG=1: ['Loooo', 'Looooo', 'Loooooo', 'Looooox', 'Loooooxo', 'Loooooxox', 'Loooooxoxo', 'Loooooxoxoo', 'Loooooxoxoox', 'Loooooxoxooxxo', 'Loooooxoxooxxoo', 'Loooooxoxooxxooo', 'Looxo', 'Looxoo', 'Looxoox', 'Looxooxo', 'Looxooxox', 'Looxooxxo', 'Looxooxxoo', 'Looxooxxooo', 'Looxooxxxoo', 'Looxooxxxooo', 'Looxooxxxoox', 'Looxooxxxooxox', 'Looxooxxxooxoxo', 'Looxooxxxooxoxoo', 'Looxooxxxooxxoo', 'Looxooxxxooxxooo', 'Looxooxxxox', 'Looxooxxxoxo', 'Looxooxxxoxoo', 'Loxoo', 'Loxooo', 'Loxooox', 'Loxoooxo', 'Loxoooxox', 'Loxoooxoxo', 'Loxoooxoxoo', 'Loxoooxxo', 'Loxoooxxoo', 'Loxoooxxooo', 'Loxoooxxooox', 'Loxoooxxoooxo', 'Loxoooxxoooxox', 'Loxoooxxoooxoxo', 'Loxoooxxoooxoxoo', 'Loxoooxxox', 'Loxoooxxoxo', 'Loxoooxxoxoo', 'Loxoooxxoxooo', 'Loxoooxxoxox', 'Loxoooxxoxoxx', 'Loxoooxxoxoxxo', 'Loxoooxxoxoxxoo', 'Loxoooxxoxoxxooo', 'Loxoooxxoxoxxxo', 'Loxoooxxoxoxxxoo', 'Loxoooxxoxoxxxooo', 'Loxox', 'Loxoxo', 'Loxoxoo', 'Loxoxooo', 'Loxxoo', 'Loxxooo', 'Loxxoox', 'Loxxooxo', 'Loxxooxox', 'Loxxooxoxo', 'Loxxooxoxoo', 'Loxxooxx', 'Loxxooxxoo', 'Loxxooxxooo', 'Lxooo', 'Lxoxo', 'Lxoxoo', 'Lxoxoox', 'Lxoxooxo', 'Lxoxooxox', 'Lxoxooxxo', 'Lxoxooxxoo', 'Lxoxooxxooo', 'Lxoxooxxox', 'Lxoxooxxoxo', 'Lxoxooxxoxoo', 'Lxoxooxxoxooo', 'Lxoxooxxxo', 'Lxoxooxxxoo', 'Lxoxooxxxooo', 'Lxoxx', 'Lxoxxo', 'Lxoxxoo', 'Lxxoo', 'Lxxooo', 'Lxxoooxo', 'Lxxoooxox', 'Lxxoooxoxo', 'Lxxoooxoxoo', 'Lxxoooxxo', 'Lxxoooxxox', 'Lxxoooxxoxo', 'Lxxoooxxoxooo', 'Lxxoooxxxo', 'Lxxoooxxxoo', 'Lxxox', 'Lxxoxooo', 'Lxxxo', 'Lxxxooxo', 'Lxxxooxox', 'Lxxxooxoxo', 'Lxxxooxxo', 'Lxxxooxxoo', 'Roooooox', 'Rooooxooxx', 'Rooox', 'Roooxoooxxx', 'Roooxoox', 'Roooxooxx', 'Rooxooox', 'Rooxoooxx', 'Rooxoooxxooox', 'Rooxx', 'Rooxxo', 'Rooxxooxx', 'Rooxxooxxx', 'Rooxxoxoxx', 'Rooxxoxoxxo', 'Rooxxoxoxxx', 'Rooxxoxoxxxo', 'Roxoxoox', 'Roxoxooxx', 'Roxxooo', 'Roxxoxo', 'Roxxoxoo', 'Roxxx', 'Roxxxoo', 'Roxxxooo', 'Roxxxoox', 'Rxoooxoo', 'Rxoooxoox', 'Rxoox', 'Rxooxooo', 'Rxooxooox', 'Rxooxoooxx', 'Rxooxoooxxooo', 'Rxooxoxoo', 'Rxooxx', 'Rxooxxooo', 'Rxoxoxoo', 'Rxoxx']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Looo', 'Loooooxoxooxxoooo', 'Loox', 'Looxooxxoooo', 'Looxooxxxoooo', 'Looxooxxxooxxoooo', 'Looxooxxxoxoooo', 'Lox', 'Loxo', 'Loxoooo', 'Loxoooxxoooo', 'Loxoooxxoxoooo', 'Loxoooxxoxoxxoooo', 'Loxoooxxoxoxxxoooo', 'Loxoxoooo', 'Loxx', 'Loxxoooo', 'Loxxooxxoooo', 'Lx', 'Lxo', 'Lxoo', 'Lxoooo', 'Lxox', 'Lxoxooxxoooo', 'Lxoxooxxoxoooo', 'Lxoxooxxxoooo', 'Lxx', 'Lxxo', 'Lxxoooo', 'Lxxoooxxoxoooo', 'Lxxoooxxxoooo', 'Lxxoxoooo', 'Lxxx', 'Lxxxoooo', 'Lxxxooxxoooo', 'R', 'Ro', 'Roo', 'Rooo', 'Rooooxooxxoooo', 'Roooxoooo', 'Roooxoooxxoxoooo', 'Roooxoooxxxoooo', 'Roooxooxxoooo', 'Roox', 'Rooxoooo', 'Rooxoooxxoooo', 'Rooxoxoooo', 'Rooxxoooo', 'Rooxxooxxoooo', 'Rooxxoxoooo', 'Rooxxoxoxxoooo', 'Rooxxoxoxxxoooo', 'Rox', 'Roxo', 'Roxoxooxxoooo', 'Roxx', 'Roxxoooo', 'Roxxoxoooo', 'Roxxxoooo', 'Rx', 'Rxo', 'Rxoo', 'Rxoooo', 'Rxooxoooo', 'Rxooxoooxxoooo', 'Rxooxoxoooo', 'Rxooxxoooo', 'Rxox', 'Rxx', 'Rxxo', 'Rxxoooo', 'Rxxx']
+
+[empty board (n = 1..22)]
+  value: ['P', 'R', 'R', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo', 'Loooooo']
+  L equivalence class period: (6, 1)
+  L outcome/SG period: (3, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo', 'Roooooooo']
+  R equivalence class period: (8, 1)
+  R outcome/SG period: (4, 1)
+
+[nontrivial transitions]
+  Looo@x->Lxoxx, Loooo@x->Lxoxx, Loooooo@o->Loooooo, Loooooo@x->Lxoxx, Looooox@x->Loxoooxx, Loooooxo@o->Lxoxxoo, Loooooxox@x->Lxoxx, Loooooxoxo@x->Lxoxx, Loooooxoxoo@o->Lxooo, Loooooxoxoox@o->Loooooxo, Loooooxoxooxx@x->Lxoxooxxx, Loooooxoxooxxo@x->Loxoooxxox, Loooooxoxooxxoo@x->Lxoxx, Loooooxoxooxxooo@x->Loooooxoxoox, Loox@x->Lxoxx, Looxo@x->Lxoxx, Looxoo@o->Lxooo, Looxooxo@o->Lxoxxoo, Looxooxox@o->Looxo, Looxooxox@x->Lxoxx, Looxooxxo@x->Loxoooxxox, Looxooxxoo@x->Lxoxx, Looxooxxooo@x->Looxoox, Looxooxxx@x->Lxxxx, Looxooxxxooo@x->Looxooxxxooxx, Looxooxxxooxo@o->Lxoxxoo, Looxooxxxooxox@x->Lxoxx, Looxooxxxooxoxo@x->Lxoxx, Looxooxxxooxoxoo@o->Lxooo, Looxooxxxooxoxoo@x->Looxooxxxoox, Looxooxxxooxx@x->Looxooxxx, Looxooxxxooxxo@x->Looxooxxxox, Looxooxxxooxxoo@x->Lxoxx, Looxooxxxooxxooo@x->Looxooxxxoox, Looxooxxxox@x->Lxoxx, Looxooxxxoxo@x->Looxooxxxoox, Looxooxxxoxoo@x->Looxooxxxooxx, Looxooxxxoxooo@x->Looxooxxxooxox, Loxoo@x->Lxoxx, Loxoooxo@o->Lxoxxoo, Loxoooxox@x->Lxoxx, Loxoooxoxo@x->Lxoxx, Loxoooxoxoo@o->Lxooo, Loxoooxoxoo@x->Loxoooxxoxox, Loxoooxx@x->Lxxoooxxx, Loxoooxxoo@x->Lxoxx, Loxoooxxooox@x->Loxoooxx, Loxoooxxoooxo@o->Lxoxxoo, Loxoooxxoooxox@x->Lxoxx, Loxoooxxoooxoxo@x->Lxoxx, Loxoooxxoooxoxoo@o->Lxooo, Loxoooxxoooxoxoo@x->Loxoooxxooox, Loxoooxxox@x->Lxoxx, Loxoooxxoxoo@x->Loxoooxxoxoxx, Loxoooxxoxooo@x->Loxoooxox, Loxoooxxoxox@o->Loxoooxo, Loxoooxxoxoxxo@x->Loxoooxxox, Loxoooxxoxoxxoo@x->Lxoxx, Loxoooxxoxoxxooo@x->Loxoooxxoxox, Loxoooxxoxoxxx@x->Lxxxx, Loxoooxxoxoxxxo@x->Loxoooxxox, Loxoooxxoxoxxxoo@x->Loxoooxxoxox, Loxoooxxoxoxxxooo@x->Loxoooxxoxoxx, Loxox@x->Lxoxx, Loxoxo@x->Loxxoox, Loxoxoo@x->Loxxooxx, Loxoxooo@x->Loxxooxox, Loxx@x->Lxxxx, Loxxo@x->Loxox, Loxxooo@x->Loxxooxx, Loxxooxo@o->Lxoxxoo, Loxxooxox@x->Lxoxx, Loxxooxoxo@x->Lxoxx, Loxxooxoxoo@o->Lxooo, Loxxooxoxoo@x->Loxxoox, Loxxooxxo@x->Loxox, Loxxooxxoo@x->Lxoxx, Loxxooxxooo@x->Loxxoox, Loxxooxxx@o->Loxxo, Loxxooxxx@x->Lxxxx, Lxoo@x->Lxoxx, Lxooo@x->Lxoxx, Lxoxo@x->Lxoxx, Lxoxoo@o->Lxooo, Lxoxooxo@o->Lxoxxoo, Lxoxooxox@o->Lxoxo, Lxoxooxox@x->Lxoxx, Lxoxooxxoo@x->Lxoxx, Lxoxooxxooo@x->Lxoxoox, Lxoxooxxox@x->Lxoxx, Lxoxooxxoxo@x->Lxoxoox, Lxoxooxxoxoo@x->Lxoxooxx, Lxoxooxxoxooo@x->Lxoxooxox, Lxoxooxxx@x->Lxxxx, Lxoxooxxxo@x->Lxoxooxxox, Lxoxooxxxoo@x->Lxoxoox, Lxoxooxxxooo@x->Lxoxooxx, Lxoxx@x->Lxoxx, Lxoxxo@x->Lxoxx, Lxoxxoo@o->Lxooo, Lxoxxoo@x->Lxoxx, Lxxoo@x->Lxoxx, Lxxoooxo@o->Lxoxxoo, Lxxoooxox@x->Lxoxx, Lxxoooxoxo@x->Lxoxx, Lxxoooxoxoo@o->Lxooo, Lxxoooxoxoo@x->Lxxooox, Lxxoooxxo@o->Lxxoo, Lxxoooxxox@x->Lxoxx, Lxxoooxxoxo@x->Lxxooox, Lxxoooxxoxoo@x->Lxxoooxx, Lxxoooxxoxooo@x->Lxxoooxox, Lxxoooxxx@x->Lxxxx, Lxxoooxxxo@x->Lxxoooxxox, Lxxoooxxxoo@x->Lxxooox, Lxxoooxxxooo@x->Lxxoooxx, Lxxox@x->Lxoxx, Lxxoxo@x->Lxxxoox, Lxxoxoo@x->Lxxxooxx, Lxxoxooo@x->Lxxxooxox, Lxxxo@x->Lxxox, Lxxxooo@x->Lxxxooxx, Lxxxooxo@o->Lxoxxoo, Lxxxooxox@x->Lxoxx, Lxxxooxoxo@x->Lxoxx, Lxxxooxoxoo@o->Lxooo, Lxxxooxoxoo@x->Lxxxoox, Lxxxooxxo@x->Lxxox, Lxxxooxxoo@x->Lxoxx, Lxxxooxxooo@x->Lxxxoox, Lxxxooxxx@o->Lxxxo, Lxxxooxxx@x->Lxxxx, Lxxxx@o->Rxxxo, Lxxxx@x->Lxxxx, Rooooo@x->Lxxxx, Rooooooo@x->Roooxooox, Roooooooo@o->Roooooooo, Roooooooo@x->Lxxxx, Roooooox@o->Roooxooxo, Roooooox@x->Rooxoooxx, Roooox@x->Lxxxx, Rooooxo@x->Lxxxx, Rooooxoo@o->Rxxooo, Rooooxooxo@o->Rxxoo, Rooooxooxo@x->Roooox, Rooooxooxx@x->Roxxx, Rooooxooxxo@x->Roooxoooxxox, Rooooxooxxoo@x->Lxxxx, Rooooxooxxooo@x->Rooooxoox, Rooox@x->Rxooxx, Roooxo@x->Rxooxox, Roooxoooxo@o->Rxxoo, Roooxoooxox@x->Lxxxx, Roooxoooxoxo@x->Lxxxx, Roooxoooxoxoo@o->Rxxooo, Roooxoooxoxoo@x->Roooxooox, Roooxoooxxoo@o->Roooxooo, Roooxoooxxoo@x->Lxxxx, Roooxoooxxox@x->Lxxxx, Roooxoooxxoxo@x->Roooxooox, Roooxoooxxoxoo@x->Roooxoooxx, Roooxoooxxoxooo@x->Roooxoooxox, Roooxoooxxx@x->Lxoxx, Roooxoooxxxo@x->Roooxoooxxox, Roooxoooxxxoo@x->Roooxooox, Roooxoooxxxooo@x->Roooxoooxx, Roooxooxo@o->Rxxoo, Roooxooxox@x->Lxxxx, Roooxooxoxo@x->Lxxxx, Roooxooxoxoo@o->Rxxooo, Roooxooxoxoo@x->Roooxoox, Roooxooxx@x->Rxooxx, Roooxooxxo@x->Rooxox, Roooxooxxoo@x->Lxxxx, Roooxooxxooo@x->Roooxoox, Rooxoo@x->Lxxxx, Rooxooox@o->Rooxxooxo, Rooxoooxx@x->Roxxx, Rooxoooxxo@x->Rooxox, Rooxoooxxoo@x->Lxxxx, Rooxoooxxooox@x->Rooxoooxx, Rooxoooxxoooxo@o->Rxxoo, Rooxoooxxoooxox@x->Lxxxx, Rooxoooxxoooxoxo@x->Lxxxx, Rooxoooxxoooxoxoo@o->Rxxooo, Rooxoooxxoooxoxoo@x->Rooxoooxxooox, Rooxox@x->Lxxxx, Rooxoxo@x->Rooxxoox, Rooxoxoo@x->Rooxxooxx, Rooxoxooo@x->Rooxxooxox, Rooxx@x->Lxoxx, Rooxxooo@x->Rooxxooxx, Rooxxooxo@o->Rxxoo, Rooxxooxox@x->Lxxxx, Rooxxooxoxo@x->Lxxxx, Rooxxooxoxoo@o->Rxxooo, Rooxxooxoxoo@x->Rooxxoox, Rooxxooxxo@x->Rooxox, Rooxxooxxoo@x->Lxxxx, Rooxxooxxooo@x->Rooxxoox, Rooxxooxxx@x->Lxoxx, Rooxxooxxxo@o->Rooxxoo, Rooxxooxxxo@x->Rooxox, Rooxxox@x->Lxxxx, Rooxxoxoo@x->Rooxxoxoxx, Rooxxoxooo@x->Rooxxoxoxox, Rooxxoxoxo@o->Rxxoo, Rooxxoxoxox@x->Lxxxx, Rooxxoxoxoxo@x->Lxxxx, Rooxxoxoxoxoo@o->Rxxooo, Rooxxoxoxoxoo@x->Rooxxoxox, Rooxxoxoxxo@x->Rooxxox, Rooxxoxoxxoo@x->Lxxxx, Rooxxoxoxxooo@x->Rooxxoxox, Rooxxoxoxxx@x->Lxoxx, Rooxxoxoxxxo@x->Rooxxox, Rooxxoxoxxxoo@x->Rooxxoxox, Rooxxoxoxxxooo@x->Rooxxoxoxx, Roxo@o->Rxxoo, Roxox@x->Lxxxx, Roxoxo@x->Lxxxx, Roxoxoo@o->Rxxooo, Roxoxooxo@o->Rxxoo, Roxoxooxo@x->Roxox, Roxoxooxx@x->Rxooxx, Roxoxooxxo@x->Rxooxox, Roxoxooxxoo@x->Lxxxx, Roxoxooxxooo@x->Roxoxoox, Roxxoo@x->Lxxxx, Roxxooo@x->Roxxxoox, Roxxox@x->Lxxxx, Roxxoxo@x->Roxxxoox, Roxxoxoo@x->Rxoxx, Roxxoxooo@x->Rxoxox, Roxxx@x->Lxoxx, Roxxxo@x->Roxxox, Roxxxooo@x->Rxoxx, Roxxxoox@o->Rxoxo, Roxxxoox@x->Rxoxx, Rxooox@x->Lxxxx, Rxoooxo@x->Lxxxx, Rxoooxoo@o->Rxxooo, Rxoooxoox@x->Rxooxoooxx, Rxoooxooxo@o->Rxxoo, Rxoooxooxo@x->Rxooox, Rxooxoo@x->Lxxxx, Rxooxooox@o->Roxoxooxo, Rxooxoooxx@x->Roxxx, Rxooxoooxxo@x->Rxooxox, Rxooxoooxxoo@x->Lxxxx, Rxooxoooxxooo@x->Rxoooxoox, Rxooxox@x->Lxxxx, Rxooxoxo@x->Roxoxoox, Rxooxoxoo@x->Roxoxooxx, Rxooxoxooo@x->Roxox, Rxooxx@x->Lxoxx, Rxooxxo@x->Rxooxox, Rxooxxoo@x->Roxoxoox, Rxooxxooo@x->Roxoxooxx, Rxoxo@o->Rxxoo, Rxoxox@x->Lxxxx, Rxoxoxo@x->Lxxxx, Rxoxoxoo@o->Rxxooo, Rxoxoxoo@x->Roxxxoox, Rxoxx@o->Roxxo, Rxoxx@x->Roxxx, Rxxo@x->Lxxxx, Rxxoo@x->Lxxxx, Rxxooo@x->Lxxxx, Rxxx@x->Lxxxx, Rxxxo@o->Rxxoo, Rxxxo@x->Lxxxx
+272 nontrivial transitions in total
+result: success (time 36.97s)
+
+----- S=[2, 3, 4]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 52.60s)
+
+----- S=[2, 3, 4]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 53.49s)
+
+----- S=[2, 3, 4]:[1, 2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[1, 2, 3] (normal)
+result: not found (state/record overflow, time 65.62s)
+
+----- S=[2, 3, 4]:[1, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[1, 4] (normal)
+result: not found (state/record overflow, time 81.56s)
+
+----- S=[2, 3, 4]:[2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[2, 4] (normal)
+result: not found (state/record overflow, time 65.07s)
+
+----- S=[2, 3, 4]:[1, 2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[1, 2, 4] (normal)
+result: not found (state/record overflow, time 106.03s)
+
+----- S=[2, 3, 4]:[3, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[3, 4] (normal)
+result: not found (state/record overflow, time 68.92s)
+
+----- S=[2, 3, 4]:[1, 3, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3, 4] S_R=[1, 3, 4] (normal)
+result: not found (state/record overflow, time 104.14s)
+
+----- S=[2, 3, 4] -----
+
+======================================================================
+Game: Kotzig's nim S=[2, 3, 4] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 71.66s)
+
+----- S=[1, 2, 3, 4]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[1, 2] (normal)
+states: 100
+equivalence class sizes (final states per SG): [35, 27]
+transitions: 186 (trivial 99, nontrivial 87)
+verified: True (search 5.49s + verify 0.16s)
+
+[all states]
+  SG=0: ['Lxxooox', 'Lxxoooxx', 'Lxxoooxxx', 'Lxxoxo', 'Lxxxoo', 'Lxxxooo', 'Lxxxoox', 'Lxxxooxx', 'Lxxxooxxx', 'Lxxxx', 'Roooo', 'Rooxx', 'Rooxxoo', 'Rooxxooo', 'Rooxxooox', 'Rooxxoooxx', 'Rooxxoooxxo', 'Rooxxoooxxox', 'Rooxxoooxxoxo', 'Rooxxoooxxxo', 'Rooxxoooxxxoo', 'Rooxxox', 'Rooxxoxo', 'Rooxxxoo', 'Rooxxxooo', 'Rooxxxoox', 'Rooxxxooxx', 'Rooxxxooxxoo', 'Roxxo', 'Roxxoo', 'Roxxox', 'Roxxxo', 'Rxooo', 'Rxxoo', 'Rxxxo']
+  SG=1: ['Loooo', 'Loxoo', 'Lxooo', 'Lxoxo', 'Lxoxx', 'Lxxoo', 'Lxxooo', 'Lxxoooxxo', 'Lxxoooxxox', 'Lxxoooxxoxo', 'Lxxoooxxxo', 'Lxxoooxxxoo', 'Lxxox', 'Lxxxo', 'Lxxxooxxo', 'Lxxxooxxoo', 'Rooxxo', 'Rooxxoooxxx', 'Rooxxx', 'Rooxxxo', 'Rooxxxooxxo', 'Roxxooo', 'Roxxoxo', 'Roxxx', 'Roxxxoo', 'Roxxxoox', 'Rxoxx']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Looo', 'Loox', 'Lox', 'Loxo', 'Loxx', 'Lx', 'Lxo', 'Lxoo', 'Lxoooo', 'Lxox', 'Lxx', 'Lxxo', 'Lxxoooo', 'Lxxx', 'Lxxxoooo', 'R', 'Ro', 'Roo', 'Rooo', 'Roox', 'Rooxxoooo', 'Rooxxxoooo', 'Rox', 'Roxo', 'Roxx', 'Roxxoooo', 'Rx', 'Rxo', 'Rxoo', 'Rxoooo', 'Rxox', 'Rxx', 'Rxxo', 'Rxxx']
+
+[empty board (n = 1..18)]
+  value: ['P', 'N', 'P', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo']
+  L equivalence class period: (4, 1)
+  L outcome/SG period: (3, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo', 'Roooo']
+  R equivalence class period: (4, 1)
+  R outcome/SG period: (4, 1)
+
+[nontrivial transitions]
+  Looo@x->Lxoxx, Loooo@o->Loooo, Loooo@x->Lxoxx, Loox@o->Lxoxo, Loox@x->Lxoxx, Loxo@x->Lxoxx, Loxoo@o->Lxooo, Loxoo@x->Lxoxx, Loxx@o->Lxoxo, Loxx@x->Lxoxx, Lxoo@x->Lxoxx, Lxooo@x->Lxoxx, Lxoxo@o->Loxoo, Lxoxo@x->Lxoxx, Lxoxx@o->Lxoxo, Lxoxx@x->Lxoxx, Lxxoo@x->Lxoxx, Lxxooox@o->Lxoxo, Lxxoooxxo@o->Lxxoo, Lxxoooxxox@x->Lxoxx, Lxxoooxxoxo@o->Loxoo, Lxxoooxxoxo@x->Lxxooox, Lxxoooxxx@x->Lxxxx, Lxxoooxxxo@x->Lxxoooxxox, Lxxoooxxxoo@o->Lxxooo, Lxxoooxxxoo@x->Lxxooox, Lxxox@x->Lxoxx, Lxxoxo@o->Loxoo, Lxxoxo@x->Lxxxoox, Lxxxo@x->Lxxox, Lxxxooo@x->Lxxxoox, Lxxxoox@o->Lxoxo, Lxxxooxxo@x->Lxxox, Lxxxooxxoo@o->Lxxxooo, Lxxxooxxoo@x->Lxoxx, Lxxxooxxx@o->Lxxxo, Lxxxooxxx@x->Lxxxx, Lxxxx@o->Rxxxo, Lxxxx@x->Lxxxx, Rooo@x->Lxxxx, Roooo@o->Roooo, Roooo@x->Lxxxx, Roox@o->Rxxxo, Rooxxoo@x->Lxxxx, Rooxxooox@o->Rxxxo, Rooxxoooxxo@o->Rooxxoo, Rooxxoooxxox@x->Lxxxx, Rooxxoooxxoxo@o->Rxxoo, Rooxxoooxxoxo@x->Rooxxooox, Rooxxoooxxx@x->Lxoxx, Rooxxoooxxxo@x->Rooxxoooxxox, Rooxxoooxxxoo@o->Rooxxooo, Rooxxoooxxxoo@x->Rooxxooox, Rooxxox@x->Lxxxx, Rooxxoxo@o->Rxxoo, Rooxxoxo@x->Rooxxxoox, Rooxxx@x->Lxoxx, Rooxxxo@x->Rooxxox, Rooxxxooo@x->Rooxxxoox, Rooxxxoox@o->Rxxxo, Rooxxxooxx@x->Rooxxx, Rooxxxooxxo@x->Rooxxox, Rooxxxooxxoo@o->Rooxxxooo, Rooxxxooxxoo@x->Lxxxx, Roxo@o->Rxxoo, Roxo@x->Lxxxx, Roxxoo@x->Lxxxx, Roxxooo@x->Roxxxoox, Roxxox@x->Lxxxx, Roxxoxo@o->Rxxoo, Roxxoxo@x->Roxxxoox, Roxxx@x->Lxoxx, Roxxxo@x->Roxxox, Roxxxoo@o->Roxxooo, Roxxxoox@o->Rxxxo, Roxxxoox@x->Rxoxx, Rxoo@x->Lxxxx, Rxooo@x->Lxxxx, Rxox@o->Rxxxo, Rxoxx@o->Roxxo, Rxoxx@x->Roxxx, Rxxo@x->Lxxxx, Rxxoo@o->Rxooo, Rxxoo@x->Lxxxx, Rxxx@x->Lxxxx, Rxxxo@o->Rxxoo, Rxxxo@x->Lxxxx
+87 nontrivial transitions in total
+result: success (time 5.65s)
+
+----- S=[1, 2, 3, 4]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[1, 3] (normal)
+states: 226
+equivalence class sizes (final states per SG): [115, 77]
+transitions: 446 (trivial 225, nontrivial 221)
+verified: True (search 20.88s + verify 0.45s)
+
+[all states]
+  SG=0: ['Looxoo', 'Loxxox', 'Lxooxxoxxo', 'Lxoxooxx', 'Lxoxooxxx', 'Lxoxooxxxooxo', 'Lxoxooxxxooxoxx', 'Lxoxxo', 'Lxoxxox', 'Lxxoxoo', 'Lxxxoo', 'Lxxxoox', 'Lxxxooxo', 'Lxxxooxox', 'Lxxxooxoxx', 'Lxxxooxx', 'Lxxxooxxx', 'Lxxxx', 'Roooo', 'Roooooo', 'Rooox', 'Roooxo', 'Roooxox', 'Roooxxox', 'Roooxxoxx', 'Roooxxoxxox', 'Rooxx', 'Rooxxox', 'Rooxxoxx', 'Rooxxoxxo', 'Roxoo', 'Roxooo', 'Roxooox', 'Roxoooxx', 'Roxoooxxo', 'Roxooxx', 'Roxooxxo', 'Roxox', 'Roxoxo', 'Roxoxoo', 'Roxoxooxo', 'Roxoxooxox', 'Roxoxooxoxo', 'Roxoxooxoxx', 'Roxoxooxoxxo', 'Roxoxooxxxo', 'Roxoxooxxxoo', 'Roxoxooxxxooxo', 'Roxoxooxxxooxoxo', 'Roxoxoxo', 'Roxoxoxoo', 'Roxoxoxoox', 'Roxoxoxooxo', 'Roxoxoxooxox', 'Roxoxoxooxoxx', 'Roxoxoxooxoxxo', 'Roxoxoxooxx', 'Roxoxoxooxxxo', 'Roxoxoxooxxxoo', 'Roxoxoxooxxxoox', 'Roxoxoxooxxxooxo', 'Roxoxoxooxxxooxox', 'Roxoxoxooxxxooxoxo', 'Roxoxoxooxxxooxoxx', 'Roxoxoxx', 'Roxoxoxxo', 'Roxoxoxxox', 'Roxoxoxxoxo', 'Roxoxx', 'Roxoxxoxo', 'Roxoxxoxoo', 'Roxoxxoxxo', 'Roxoxxoxxox', 'Roxoxxoxxoxo', 'Roxoxxxo', 'Roxoxxxoox', 'Roxoxxxooxo', 'Roxoxxxooxoxo', 'Roxoxxxooxoxx', 'Roxoxxxooxx', 'Roxoxxxoxo', 'Roxxo', 'Roxxox', 'Roxxoxo', 'Roxxoxx', 'Roxxxo', 'Roxxxooxoxo', 'Rxooo', 'Rxoox', 'Rxooxoo', 'Rxooxoox', 'Rxooxox', 'Rxooxoxo', 'Rxooxoxoo', 'Rxooxoxoox', 'Rxooxoxooxo', 'Rxooxoxooxox', 'Rxooxoxooxoxx', 'Rxooxoxooxoxxo', 'Rxooxoxooxxxo', 'Rxooxoxooxxxoo', 'Rxooxoxooxxxoox', 'Rxooxoxooxxxooxox', 'Rxooxoxooxxxooxoxo', 'Rxooxoxx', 'Rxooxoxxo', 'Rxooxoxxox', 'Rxooxxox', 'Rxooxxoxo', 'Rxooxxoxoo', 'Rxooxxxoo', 'Rxooxxxoox', 'Rxooxxxooxox', 'Rxxoo', 'Rxxxo']
+  SG=1: ['Loooo', 'Looxo', 'Looxx', 'Looxxo', 'Looxxox', 'Looxxoxx', 'Loxxo', 'Loxxx', 'Lxooo', 'Lxoox', 'Lxooxo', 'Lxooxx', 'Lxooxxo', 'Lxooxxox', 'Lxooxxoxx', 'Lxoxo', 'Lxoxoo', 'Lxoxoox', 'Lxoxooxo', 'Lxoxooxox', 'Lxoxooxoxx', 'Lxoxooxoxxo', 'Lxoxooxxxo', 'Lxoxooxxxoo', 'Lxoxooxxxoox', 'Lxoxooxxxooxox', 'Lxoxooxxxooxoxo', 'Lxoxx', 'Lxoxxoxo', 'Lxxoo', 'Lxxox', 'Lxxoxo', 'Lxxxo', 'Lxxxooxoxo', 'Rooooo', 'Roooxx', 'Roooxxo', 'Roooxxoxxo', 'Rooxxo', 'Roxoox', 'Roxoxoox', 'Roxoxooxx', 'Roxoxooxxx', 'Roxoxooxxxoox', 'Roxoxooxxxooxox', 'Roxoxooxxxooxoxx', 'Roxoxox', 'Roxoxoxooxxx', 'Roxoxxo', 'Roxoxxox', 'Roxoxxoxx', 'Roxoxxx', 'Roxoxxxoo', 'Roxoxxxooxox', 'Roxoxxxox', 'Roxxoxoo', 'Roxxoxxo', 'Roxxx', 'Roxxxoo', 'Roxxxoox', 'Roxxxooxo', 'Roxxxooxox', 'Roxxxooxoxx', 'Rxooxo', 'Rxooxoxooxx', 'Rxooxoxooxxx', 'Rxooxoxooxxxooxo', 'Rxooxoxooxxxooxoxx', 'Rxooxx', 'Rxooxxo', 'Rxooxxx', 'Rxooxxxo', 'Rxooxxxooxo', 'Rxooxxxooxoxo', 'Rxooxxxooxoxx', 'Rxxox', 'Rxxoxx']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Looo', 'Loox', 'Lox', 'Loxo', 'Loxx', 'Lx', 'Lxo', 'Lxoo', 'Lxoooo', 'Lxox', 'Lxx', 'Lxxo', 'Lxxx', 'R', 'Ro', 'Roo', 'Rooo', 'Roox', 'Rox', 'Roxo', 'Roxoooo', 'Roxx', 'Rx', 'Rxo', 'Rxoo', 'Rxoooo', 'Rxox', 'Rxx', 'Rxxo', 'Rxxx']
+
+[empty board (n = 1..20)]
+  value: ['P', 'N', 'L', 'N', 'L', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo', 'Loooo']
+  L equivalence class period: (4, 1)
+  L outcome/SG period: (1, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo']
+  R equivalence class period: (6, 1)
+  R outcome/SG period: (6, 1)
+
+[nontrivial transitions]
+  Looo@x->Loxxx, Loooo@o->Loooo, Loooo@x->Loxxx, Looxo@x->Loxxx, Looxoo@o->Lxooo, Looxoo@x->Loxxx, Looxx@x->Loxxx, Looxxo@o->Lxxoo, Looxxox@o->Lxooxo, Looxxoxx@o->Loxxo, Looxxoxx@x->Loxxx, Loxo@o->Lxxoo, Loxo@x->Loxxx, Loxxo@o->Lxxoo, Loxxox@o->Lxooxo, Loxxox@x->Looxx, Loxxx@o->Lxooxo, Loxxx@x->Loxxx, Lxooo@x->Loxxx, Lxooxo@o->Lxxoo, Lxooxo@x->Loxxx, Lxooxx@x->Loxxx, Lxooxxo@o->Lxxoo, Lxooxxox@o->Lxooxo, Lxooxxoxx@x->Loxxx, Lxooxxoxxo@o->Lxxoo, Lxooxxoxxo@x->Lxoox, Lxoxo@x->Loxxx, Lxoxoo@o->Lxooo, Lxoxooxo@o->Lxxoo, Lxoxooxox@o->Lxoxo, Lxoxooxoxx@x->Loxxx, Lxoxooxoxxo@o->Lxxoo, Lxoxooxoxxo@x->Lxoxoox, Lxoxooxx@o->Lxoxooxo, Lxoxooxxx@x->Lxxxx, Lxoxooxxxo@x->Lxoxooxox, Lxoxooxxxoo@o->Lxooo, Lxoxooxxxoox@x->Lxoxooxx, Lxoxooxxxooxo@o->Lxxoo, Lxoxooxxxooxoxo@o->Lxoxoo, Lxoxooxxxooxoxo@x->Lxoxooxox, Lxoxooxxxooxoxx@o->Lxoxooxxxooxo, Lxoxooxxxooxoxx@x->Lxoxooxxx, Lxoxx@x->Loxxx, Lxoxxo@o->Lxxoo, Lxoxxox@x->Lxxxooxx, Lxoxxoxo@o->Lxxoo, Lxoxxoxo@x->Lxxox, Lxxoo@o->Lxooo, Lxxoo@x->Loxxx, Lxxox@x->Lxoxx, Lxxoxo@x->Loxxx, Lxxoxoo@o->Lxooo, Lxxoxoo@x->Lxoxxox, Lxxxo@x->Lxxox, Lxxxoo@o->Lxooo, Lxxxooxo@o->Lxxoo, Lxxxooxoxo@o->Lxxoxoo, Lxxxooxoxo@x->Lxxox, Lxxxooxoxx@o->Lxxxooxo, Lxxxooxoxx@x->Lxxxooxxx, Lxxxooxx@o->Lxoxxoxo, Lxxxooxxx@o->Lxxxo, Lxxxooxxx@x->Lxxxx, Lxxxx@o->Rxxxo, Lxxxx@x->Lxxxx, Roooo@x->Lxxxx, Rooooo@x->Lxxxx, Roooooo@o->Roooooo, Roooooo@x->Lxxxx, Roooxo@o->Rxxoo, Roooxox@o->Roxoxoxo, Roooxox@x->Rxooxoxx, Roooxx@x->Rxooxxx, Roooxxo@o->Rxxoo, Roooxxox@o->Rxooxxoxo, Roooxxoxx@x->Lxxxx, Roooxxoxxo@o->Rxxoo, Roooxxoxxox@o->Rxooxxo, Roooxxoxxox@x->Roooxx, Roox@o->Rxxxo, Rooxx@x->Lxxxx, Rooxxo@o->Rxxoo, Rooxxox@o->Rxxxo, Rooxxoxx@x->Lxxxx, Rooxxoxxo@o->Rxxoo, Rooxxoxxo@x->Rxooxoox, Roxooox@o->Rxxxo, Roxoooxx@x->Lxxxx, Roxoooxxo@o->Rxxoo, Roxoooxxo@x->Roxoox, Roxoox@o->Rxxxo, Roxooxx@x->Lxxxx, Roxooxxo@o->Rxxoo, Roxooxxo@x->Roxooox, Roxoxoo@o->Rxooo, Roxoxooxo@o->Rxxoo, Roxoxooxoxo@o->Roxoxoo, Roxoxooxoxo@x->Lxxxx, Roxoxooxoxx@x->Lxxxx, Roxoxooxoxxo@o->Rxxoo, Roxoxooxoxxo@x->Roxoxoox, Roxoxooxx@o->Roxoxooxo, Roxoxooxxx@x->Loxxx, Roxoxooxxxo@x->Roxoxooxox, Roxoxooxxxoo@o->Rxooo, Roxoxooxxxoox@x->Roxoxooxx, Roxoxooxxxooxo@o->Rxxoo, Roxoxooxxxooxoxo@o->Roxoxoo, Roxoxooxxxooxoxo@x->Roxoxooxox, Roxoxooxxxooxoxx@o->Roxoxooxxxooxo, Roxoxooxxxooxoxx@x->Roxoxooxxx, Roxoxoxo@x->Lxxxx, Roxoxoxoo@o->Rxooo, Roxoxoxooxo@o->Rxxoo, Roxoxoxooxox@o->Roxoxoxo, Roxoxoxooxoxx@x->Lxxxx, Roxoxoxooxoxxo@o->Rxxoo, Roxoxoxooxoxxo@x->Roxoxoxoox, Roxoxoxooxx@o->Roxoxoxooxo, Roxoxoxooxxx@x->Loxxx, Roxoxoxooxxxo@x->Roxoxoxooxox, Roxoxoxooxxxoo@o->Rxooo, Roxoxoxooxxxoox@x->Roxoxoxooxx, Roxoxoxooxxxooxo@o->Rxxoo, Roxoxoxooxxxooxoxo@o->Roxoxoxoo, Roxoxoxooxxxooxoxo@x->Roxoxoxooxox, Roxoxoxooxxxooxoxx@o->Roxoxoxooxxxooxo, Roxoxoxooxxxooxoxx@x->Roxoxoxooxxx, Roxoxoxx@x->Lxxxx, Roxoxoxxo@o->Rxxoo, Roxoxoxxox@x->Roxoxxxooxx, Roxoxoxxoxo@o->Rxxoo, Roxoxoxxoxo@x->Roxoxxxox, Roxoxxo@o->Rxxoo, Roxoxxoxo@x->Roxxox, Roxoxxoxoo@o->Rxooo, Roxoxxoxoo@x->Roxoxoxxox, Roxoxxoxx@x->Roxxx, Roxoxxoxxo@o->Rxxoo, Roxoxxoxxox@x->Roxoxx, Roxoxxoxxoxo@o->Roxxoxoo, Roxoxxoxxoxo@x->Roxoxxxox, Roxoxxx@x->Loxxx, Roxoxxxoo@o->Rxooo, Roxoxxxooxo@o->Rxxoo, Roxoxxxooxoxo@o->Roxoxxoxoo, Roxoxxxooxoxo@x->Roxoxxxox, Roxoxxxooxoxx@o->Roxoxxxooxo, Roxoxxxooxoxx@x->Roxoxxx, Roxoxxxooxx@o->Roxoxoxxoxo, Roxoxxxooxx@x->Roxoxxx, Roxoxxxox@x->Roxoxoxx, Roxoxxxoxo@o->Roxoxxoxoo, Roxoxxxoxo@x->Lxxxx, Roxxo@o->Rxxoo, Roxxoxo@x->Lxxxx, Roxxoxoo@o->Rxooo, Roxxoxoo@x->Rxxox, Roxxoxx@x->Lxxxx, Roxxoxxo@o->Rxxoo, Roxxoxxo@x->Rxxox, Roxxx@x->Loxxx, Roxxxo@x->Roxxox, Roxxxoo@o->Rxooo, Roxxxoox@x->Rxxoxx, Roxxxooxo@o->Rxxoo, Roxxxooxoxo@o->Roxxoxoo, Roxxxooxoxo@x->Roxxox, Roxxxooxoxx@o->Roxxxooxo, Roxxxooxoxx@x->Roxxx, Rxooo@x->Lxxxx, Rxooxoo@o->Rxooo, Rxooxoox@o->Rxxxo, Rxooxoox@x->Rooxx, Rxooxoxo@x->Lxxxx, Rxooxoxoo@o->Rxooo, Rxooxoxooxo@o->Rxxoo, Rxooxoxooxox@o->Rxooxoxo, Rxooxoxooxoxx@x->Lxxxx, Rxooxoxooxoxxo@o->Rxxoo, Rxooxoxooxoxxo@x->Rxooxoxoox, Rxooxoxooxx@o->Rxooxoxooxo, Rxooxoxooxxx@x->Loxxx, Rxooxoxooxxxo@x->Rxooxoxooxox, Rxooxoxooxxxoo@o->Rxooo, Rxooxoxooxxxoox@x->Rxooxoxooxx, Rxooxoxooxxxooxo@o->Rxxoo, Rxooxoxooxxxooxoxo@o->Rxooxoxoo, Rxooxoxooxxxooxoxo@x->Rxooxoxooxox, Rxooxoxooxxxooxoxx@o->Rxooxoxooxxxooxo, Rxooxoxooxxxooxoxx@x->Rxooxoxooxxx, Rxooxoxx@x->Lxxxx, Rxooxoxxo@o->Rxxoo, Rxooxoxxox@o->Rxooxxo, Rxooxoxxox@x->Rxooxx, Rxooxxo@o->Rxxoo, Rxooxxox@x->Rxooxoxx, Rxooxxoxo@x->Lxxxx, Rxooxxoxoo@o->Rxooo, Rxooxxoxoo@x->Rxooxoxxox, Rxooxxx@x->Loxxx, Rxooxxxo@x->Rxooxxox, Rxooxxxoo@o->Rxooo, Rxooxxxoox@x->Rxooxx, Rxooxxxooxo@o->Rxxoo, Rxooxxxooxoxo@o->Rxooxxoxoo, Rxooxxxooxoxo@x->Rxooxxox, Rxooxxxooxoxx@o->Rxooxxxooxo, Rxooxxxooxoxx@x->Rxooxxx, Rxox@o->Rxxxo, Rxox@x->Lxxxx, Rxxoo@o->Rxooo, Rxxoo@x->Lxxxx, Rxxox@o->Roxxo, Rxxoxx@o->Roxxo, Rxxoxx@x->Roxxx, Rxxx@x->Lxxxx, Rxxxo@o->Rxxoo, Rxxxo@x->Lxxxx
+221 nontrivial transitions in total
+result: success (time 21.33s)
+
+----- S=[1, 2, 3, 4]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[2, 3] (normal)
+states: 376
+equivalence class sizes (final states per SG): [192, 141]
+transitions: 728 (trivial 375, nontrivial 353)
+verified: True (search 57.98s + verify 0.73s)
+
+[all states]
+  SG=0: ['Loooo', 'Looxoo', 'Loxooxooxox', 'Loxooxooxoxoxxox', 'Loxooxooxoxxoxox', 'Loxox', 'Loxoxxoxoo', 'Loxoxxoxox', 'Loxxo', 'Loxxox', 'Lxooxoxx', 'Lxooxoxxx', 'Lxoxo', 'Lxoxooxooxo', 'Lxoxoxoxxo', 'Lxoxoxoxxoxooxo', 'Lxoxoxxoxo', 'Lxoxxo', 'Lxxooxox', 'Lxxooxoxx', 'Lxxooxoxxx', 'Lxxoxo', 'Lxxoxoo', 'Lxxoxox', 'Lxxoxoxx', 'Lxxoxoxxx', 'Lxxxooo', 'Lxxxx', 'Roooo', 'Roooooo', 'Roooox', 'Rooooxo', 'Rooooxox', 'Rooooxoxo', 'Rooooxoxox', 'Rooooxoxx', 'Rooooxoxxox', 'Rooooxoxxoxo', 'Rooooxoxxoxoo', 'Rooooxoxxoxoox', 'Rooooxoxxoxox', 'Rooooxx', 'Rooooxxo', 'Rooooxxox', 'Rooooxxoxo', 'Rooooxxoxoo', 'Rooooxxoxoox', 'Rooooxxoxooxo', 'Roooxo', 'Roooxox', 'Roooxoxo', 'Roooxoxoxx', 'Roooxoxoxxo', 'Roooxoxoxxox', 'Roooxoxoxxoxo', 'Roooxoxoxxoxoo', 'Roooxoxoxxoxoox', 'Roooxoxoxxoxooxo', 'Roooxoxoxxoxx', 'Roooxoxoxxoxxo', 'Roooxoxoxxoxxoxo', 'Roooxoxoxxoxxoxoo', 'Roooxoxoxxoxxoxoox', 'Roooxoxoxxoxxoxox', 'Roooxoxx', 'Roooxoxxo', 'Roooxoxxoxo', 'Roooxoxxoxoo', 'Roooxoxxoxoox', 'Roooxoxxoxooxo', 'Roooxoxxoxox', 'Roooxx', 'Roooxxox', 'Roooxxoxo', 'Roooxxoxoo', 'Roooxxoxoox', 'Roooxxoxooxo', 'Roooxxoxoxo', 'Roooxxoxoxoo', 'Roooxxoxoxox', 'Roooxxoxoxx', 'Roooxxxoo', 'Roooxxxooo', 'Roooxxxox', 'Roooxxxoxo', 'Roooxxxoxoo', 'Roooxxxoxox', 'Roooxxxoxoxx', 'Roooxxxoxx', 'Roooxxxoxxo', 'Rooxoo', 'Rooxoox', 'Rooxooxo', 'Rooxooxox', 'Rooxooxoxo', 'Rooxooxoxox', 'Rooxooxoxx', 'Rooxooxoxxo', 'Rooxooxoxxox', 'Rooxooxoxxoxo', 'Rooxooxoxxoxoo', 'Rooxooxoxxxo', 'Rooxooxoxxxoo', 'Rooxooxoxxxooo', 'Rooxoxx', 'Rooxoxxo', 'Rooxx', 'Rooxxoxo', 'Rooxxoxoo', 'Rooxxoxox', 'Rooxxoxoxo', 'Rooxxxooo', 'Roxooxo', 'Roxooxoo', 'Roxooxoox', 'Roxooxooxo', 'Roxooxooxoox', 'Roxooxooxooxo', 'Roxooxox', 'Roxooxoxo', 'Roxooxoxx', 'Roxooxoxxoxo', 'Roxooxoxxoxoo', 'Roxooxoxxoxoox', 'Roxooxoxxoxox', 'Roxooxx', 'Roxooxxo', 'Roxooxxox', 'Roxooxxoxo', 'Roxooxxoxoox', 'Roxooxxoxooxo', 'Roxox', 'Roxoxo', 'Roxoxx', 'Rxooox', 'Rxoooxo', 'Rxoooxox', 'Rxoooxoxox', 'Rxoooxoxx', 'Rxoooxoxxox', 'Rxoooxoxxoxo', 'Rxoooxoxxoxoo', 'Rxoooxoxxoxoox', 'Rxoooxoxxoxox', 'Rxoooxx', 'Rxoooxxo', 'Rxoooxxox', 'Rxoooxxoxoo', 'Rxoooxxoxoox', 'Rxoooxxoxooxo', 'Rxoox', 'Rxooxoo', 'Rxooxoox', 'Rxooxooxo', 'Rxooxooxox', 'Rxooxooxoxo', 'Rxooxooxoxox', 'Rxooxooxoxxo', 'Rxooxooxoxxox', 'Rxooxooxoxxoxo', 'Rxooxooxoxxoxoo', 'Rxooxooxoxxxo', 'Rxooxooxoxxxoo', 'Rxooxooxoxxxooo', 'Rxooxox', 'Rxooxoxo', 'Rxooxoxoo', 'Rxooxoxoox', 'Rxooxoxooxo', 'Rxooxoxooxoo', 'Rxooxoxooxoox', 'Rxooxoxx', 'Rxooxoxxo', 'Rxooxxox', 'Rxooxxoxo', 'Rxooxxoxoo', 'Rxooxxoxox', 'Rxooxxoxoxoo', 'Rxooxxoxoxox', 'Rxooxxxoo', 'Rxooxxxooo', 'Rxoxo', 'Rxoxoo', 'Rxoxox', 'Rxoxoxx', 'Rxoxxo', 'Rxoxxox', 'Rxoxxxo', 'Rxoxxxoo', 'Rxxoo', 'Rxxooo', 'Rxxxo']
+  SG=1: ['Looooo', 'Looxo', 'Loxoo', 'Loxoox', 'Loxooxo', 'Loxooxoo', 'Loxooxoox', 'Loxooxooxo', 'Loxooxooxoxo', 'Loxooxooxoxox', 'Loxooxooxoxoxx', 'Loxooxooxoxoxxo', 'Loxooxooxoxoxxoxo', 'Loxooxooxoxoxxoxoo', 'Loxooxooxoxoxxoxoox', 'Loxooxooxoxoxxoxooxo', 'Loxooxooxoxx', 'Loxooxooxoxxo', 'Loxooxooxoxxox', 'Loxooxooxoxxoxo', 'Loxooxooxoxxoxoo', 'Loxooxooxoxxoxoox', 'Loxoxo', 'Loxoxox', 'Loxoxoxx', 'Loxoxx', 'Loxoxxo', 'Loxoxxox', 'Loxoxxoxo', 'Loxoxxoxoox', 'Loxxoo', 'Loxxoxo', 'Loxxoxoo', 'Loxxoxoox', 'Loxxoxooxo', 'Loxxx', 'Loxxxo', 'Lxooo', 'Lxoox', 'Lxooxo', 'Lxooxox', 'Lxooxoxo', 'Lxooxoxoo', 'Lxooxoxox', 'Lxooxoxxo', 'Lxooxoxxox', 'Lxooxoxxoxo', 'Lxooxoxxoxoo', 'Lxooxoxxxo', 'Lxooxoxxxoo', 'Lxooxoxxxooo', 'Lxoxoo', 'Lxoxoox', 'Lxoxooxo', 'Lxoxooxoo', 'Lxoxooxoox', 'Lxoxox', 'Lxoxoxo', 'Lxoxoxox', 'Lxoxoxoxx', 'Lxoxoxoxxox', 'Lxoxoxoxxoxo', 'Lxoxoxoxxoxoo', 'Lxoxoxoxxoxoox', 'Lxoxoxx', 'Lxoxoxxo', 'Lxoxoxxox', 'Lxoxoxxoxoo', 'Lxoxoxxoxoox', 'Lxoxoxxoxox', 'Lxoxx', 'Lxxoo', 'Lxxoox', 'Lxxooxo', 'Lxxooxoxo', 'Lxxooxoxox', 'Lxxooxoxxo', 'Lxxooxoxxox', 'Lxxooxoxxoxo', 'Lxxooxoxxoxoo', 'Lxxooxoxxxo', 'Lxxooxoxxxoo', 'Lxxooxoxxxooo', 'Lxxox', 'Lxxoxoxo', 'Lxxoxoxoo', 'Lxxoxoxox', 'Lxxoxoxxo', 'Lxxxo', 'Lxxxoo', 'Rooooo', 'Rooooxoxxo', 'Rooox', 'Roooxoxox', 'Roooxoxoxxoxxox', 'Roooxoxxox', 'Roooxxo', 'Roooxxoxox', 'Roooxxoxoxxo', 'Roooxxx', 'Roooxxxo', 'Roooxxxoxoxxo', 'Rooxo', 'Rooxooxoxxx', 'Rooxox', 'Rooxxo', 'Rooxxox', 'Rooxxx', 'Rooxxxo', 'Rooxxxoo', 'Roxoo', 'Roxoox', 'Roxooxooxoo', 'Roxooxoxox', 'Roxooxoxxo', 'Roxooxoxxox', 'Roxooxxoxoo', 'Roxoxox', 'Roxoxxo', 'Roxoxxoo', 'Rxooo', 'Rxoooxoxo', 'Rxoooxoxxo', 'Rxoooxxoxo', 'Rxooxo', 'Rxooxooxoxx', 'Rxooxooxoxxx', 'Rxooxx', 'Rxooxxo', 'Rxooxxoxoxo', 'Rxooxxoxoxx', 'Rxooxxoxoxxo', 'Rxooxxx', 'Rxooxxxo', 'Rxoxoxxo', 'Rxoxx', 'Rxoxxoxo', 'Rxoxxoxoo', 'Rxoxxx', 'Rxoxxxooo', 'Rxxox']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Looo', 'Loox', 'Lox', 'Loxo', 'Loxx', 'Lx', 'Lxo', 'Lxoo', 'Lxoooo', 'Lxooxoxxxoooo', 'Lxox', 'Lxx', 'Lxxo', 'Lxxooxoxxxoooo', 'Lxxx', 'Lxxxoooo', 'R', 'Ro', 'Roo', 'Rooo', 'Roooxxxoooo', 'Roox', 'Rooxooxoxxxoooo', 'Rooxxxoooo', 'Rox', 'Roxo', 'Roxx', 'Rx', 'Rxo', 'Rxoo', 'Rxoooo', 'Rxooxooxoxxxoooo', 'Rxooxxxoooo', 'Rxox', 'Rxoxxxoooo', 'Rxx', 'Rxxo', 'Rxxoooo', 'Rxxx']
+
+[empty board (n = 1..20)]
+  value: ['P', 'L', 'L', 'N', 'P', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo', 'Looooo']
+  L equivalence class period: (5, 1)
+  L outcome/SG period: (5, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo', 'Roooooo']
+  R equivalence class period: (6, 1)
+  R outcome/SG period: (6, 1)
+
+[nontrivial transitions]
+  Looo@x->Loxxx, Loooo@x->Loxxx, Looooo@o->Looooo, Looooo@x->Loxxx, Loox@x->Loxxx, Looxo@x->Loxxx, Looxoo@o->Lxooo, Looxoo@x->Loxxx, Loxoo@o->Lxooo, Loxoox@x->Loxxx, Loxooxo@x->Loxxx, Loxooxoo@o->Lxooo, Loxooxoox@x->Loxxx, Loxooxooxo@o->Loxxoo, Loxooxooxoxo@o->Loxxoo, Loxooxooxoxox@o->Loxxxo, Loxooxooxoxoxx@x->Loxxx, Loxooxooxoxoxxo@o->Loxxoo, Loxooxooxoxoxxox@x->Loxooxooxoxx, Loxooxooxoxoxxoxo@x->Loxooxooxoxox, Loxooxooxoxoxxoxoo@o->Lxooo, Loxooxooxoxoxxoxoox@x->Loxxx, Loxooxooxoxoxxoxooxo@o->Loxxoo, Loxooxooxoxoxxoxooxo@x->Loxooxooxoxxoxox, Loxooxooxoxx@x->Loxxx, Loxooxooxoxxo@o->Loxxoo, Loxooxooxoxxox@x->Loxooxooxoxoxx, Loxooxooxoxxoxoo@o->Lxooo, Loxooxooxoxxoxoox@o->Loxooxooxoxo, Loxooxooxoxxoxoox@x->Loxxx, Loxooxooxoxxoxox@o->Loxxxo, Loxooxooxoxxoxox@x->Loxooxooxoxx, Loxoxo@o->Loxxoo, Loxoxox@o->Loxxxo, Loxoxoxx@o->Loxxo, Loxoxoxx@x->Loxxx, Loxoxx@x->Loxxx, Loxoxxo@o->Loxxoo, Loxoxxox@x->Loxoxoxx, Loxoxxoxoo@o->Lxooo, Loxoxxoxoox@o->Loxoxo, Loxoxxoxoox@x->Loxxx, Loxoxxoxox@o->Loxxxo, Loxoxxoxox@x->Loxoxx, Loxxoo@o->Lxooo, Loxxoo@x->Loxxx, Loxxox@x->Loxoxx, Loxxoxo@x->Loxoxox, Loxxoxoo@o->Lxooo, Loxxoxoox@x->Loxxx, Loxxoxooxo@o->Loxxoo, Loxxoxooxo@x->Loxoxxoxox, Loxxx@x->Loxxx, Loxxxo@o->Loxxoo, Loxxxo@x->Loxxx, Lxooo@x->Loxxx, Lxoox@x->Loxxx, Lxooxo@o->Loxxoo, Lxooxoxoo@o->Lxooo, Lxooxoxoo@x->Lxoox, Lxooxoxox@o->Loxxxo, Lxooxoxox@x->Lxoox, Lxooxoxxo@o->Lxooxoxoo, Lxooxoxxox@x->Lxoox, Lxooxoxxoxo@x->Lxooxox, Lxooxoxxoxoo@o->Lxooo, Lxooxoxxoxoo@x->Lxooxox, Lxooxoxxx@x->Lxxxx, Lxooxoxxxo@x->Lxooxoxxox, Lxooxoxxxoo@x->Lxoox, Lxooxoxxxooo@x->Lxooxox, Lxoxoo@o->Lxooo, Lxoxoox@x->Loxxx, Lxoxooxo@x->Loxxx, Lxoxooxoo@o->Lxooo, Lxoxooxoox@x->Loxxx, Lxoxooxooxo@o->Loxxoo, Lxoxooxooxo@x->Lxoxox, Lxoxoxo@o->Loxxoo, Lxoxoxox@o->Loxxxo, Lxoxoxoxx@x->Loxxx, Lxoxoxoxxo@o->Loxxoo, Lxoxoxoxxox@x->Lxoxoxx, Lxoxoxoxxoxo@x->Lxoxoxox, Lxoxoxoxxoxoo@o->Lxooo, Lxoxoxoxxoxoox@x->Loxxx, Lxoxoxoxxoxooxo@o->Loxxoo, Lxoxoxoxxoxooxo@x->Lxoxoxxoxox, Lxoxoxx@x->Loxxx, Lxoxoxxo@o->Loxxoo, Lxoxoxxox@x->Lxoxoxoxx, Lxoxoxxoxoo@o->Lxooo, Lxoxoxxoxoox@o->Lxoxoxo, Lxoxoxxoxoox@x->Loxxx, Lxoxoxxoxox@o->Loxxxo, Lxoxoxxoxox@x->Lxoxoxx, Lxoxx@x->Loxxx, Lxoxxo@o->Loxxoo, Lxoxxo@x->Lxxoxox, Lxxoo@o->Lxooo, Lxxoox@x->Loxxx, Lxxooxo@o->Loxxoo, Lxxooxoxo@o->Lxxoo, Lxxooxoxox@o->Loxxxo, Lxxooxoxox@x->Lxxoox, Lxxooxoxxo@o->Lxxoo, Lxxooxoxxox@x->Lxxoox, Lxxooxoxxoxo@x->Lxxooxox, Lxxooxoxxoxoo@o->Lxooo, Lxxooxoxxoxoo@x->Lxxooxox, Lxxooxoxxx@x->Lxxxx, Lxxooxoxxxo@x->Lxxooxoxxox, Lxxooxoxxxoo@x->Lxxoox, Lxxooxoxxxooo@x->Lxxooxox, Lxxox@x->Lxoxx, Lxxoxoo@o->Lxooo, Lxxoxoo@x->Lxxoxox, Lxxoxoxoo@o->Lxooo, Lxxoxoxoo@x->Lxoxx, Lxxoxoxox@o->Loxxxo, Lxxoxoxox@x->Lxoxx, Lxxoxoxxo@o->Lxxoxoxoo, Lxxoxoxxo@x->Lxxox, Lxxoxoxxx@o->Lxxxo, Lxxoxoxxx@x->Lxxxx, Lxxxo@x->Lxxox, Lxxxoo@x->Lxoxx, Lxxxooo@x->Lxxoxox, Lxxxx@o->Rxxxo, Lxxxx@x->Lxxxx, Rooooo@x->Lxxxx, Roooooo@o->Roooooo, Roooooo@x->Lxxxx, Rooooxo@o->Rxxoo, Rooooxoxo@o->Rxxoo, Rooooxoxox@o->Rxxxo, Rooooxoxox@x->Rooooxx, Rooooxoxx@x->Lxxxx, Rooooxoxxo@o->Rxxoo, Rooooxoxxox@x->Rooooxx, Rooooxoxxoxoo@o->Rxxooo, Rooooxoxxoxoox@o->Rooooxoxo, Rooooxoxxoxoox@x->Lxxxx, Rooooxoxxoxox@o->Rxxxo, Rooooxoxxoxox@x->Rooooxoxx, Rooooxx@x->Lxxxx, Rooooxxo@o->Rxxoo, Rooooxxox@x->Rooooxoxx, Rooooxxoxo@x->Rooooxoxox, Rooooxxoxoo@o->Rxxooo, Rooooxxoxoox@x->Lxxxx, Rooooxxoxooxo@o->Rxxoo, Rooooxxoxooxo@x->Rooooxoxxoxox, Roooxo@o->Rooxoo, Roooxoxo@o->Rxxoo, Roooxoxox@o->Rxxxo, Roooxoxoxx@x->Lxxxx, Roooxoxoxxo@o->Rxxoo, Roooxoxoxxoxo@x->Roooxoxox, Roooxoxoxxoxoo@o->Rxxooo, Roooxoxoxxoxoox@x->Lxxxx, Roooxoxoxxoxooxo@o->Rxxoo, Roooxoxoxxoxooxo@x->Roooxoxoxxoxxoxox, Roooxoxoxxoxx@x->Lxxxx, Roooxoxoxxoxxo@o->Rxxoo, Roooxoxoxxoxxox@x->Roooxoxoxx, Roooxoxoxxoxxoxoo@o->Rxxooo, Roooxoxoxxoxxoxoox@o->Roooxoxo, Roooxoxoxxoxxoxoox@x->Lxxxx, Roooxoxoxxoxxoxox@o->Rxxxo, Roooxoxoxxoxxoxox@x->Roooxoxoxxoxx, Roooxoxx@x->Lxxxx, Roooxoxxo@o->Rxxoo, Roooxoxxox@x->Roooxxoxoxx, Roooxoxxoxoo@o->Rxxooo, Roooxoxxoxoox@x->Lxxxx, Roooxoxxoxooxo@o->Rxxoo, Roooxoxxoxooxo@x->Roooxxoxox, Roooxoxxoxox@o->Rxxxo, Roooxoxxoxox@x->Roooxoxx, Roooxxo@o->Rooxoo, Roooxxox@x->Roooxoxx, Roooxxoxoo@o->Rxxooo, Roooxxoxoox@x->Roooxxxoxoxx, Roooxxoxooxo@o->Roooxxoxoxoo, Roooxxoxooxo@x->Roooxoxxoxox, Roooxxoxoxoo@o->Rxxooo, Roooxxoxoxoo@x->Roooxxxoxx, Roooxxoxoxox@o->Rxxxo, Roooxxoxoxox@x->Roooxxxoxx, Roooxxoxoxx@x->Roooxxx, Roooxxoxoxxo@o->Roooxxoxoxoo, Roooxxoxoxxo@x->Roooxxox, Roooxxx@x->Loxxx, Roooxxxoo@x->Roooxxxoxx, Roooxxxooo@x->Roooxxxoxox, Roooxxxoxoo@o->Rxxooo, Roooxxxoxoo@x->Roooxxxoxox, Roooxxxoxox@o->Roooxxoxoxo, Roooxxxoxoxx@x->Roooxxx, Roooxxxoxoxxo@o->Roooxxoxoxoo, Roooxxxoxoxxo@x->Roooxxxox, Roooxxxoxx@x->Lxxxx, Roooxxxoxxo@o->Rxxoo, Roooxxxoxxo@x->Roooxxxoxox, Rooxoo@o->Rxxooo, Rooxoox@x->Lxxxx, Rooxooxo@o->Rxxoo, Rooxooxoxo@o->Rooxoo, Rooxooxoxox@o->Rxxxo, Rooxooxoxox@x->Rooxoox, Rooxooxoxxo@o->Rooxoo, Rooxooxoxxox@x->Rooxoox, Rooxooxoxxoxo@x->Rooxooxox, Rooxooxoxxoxoo@o->Rxxooo, Rooxooxoxxoxoo@x->Rooxooxox, Rooxooxoxxx@x->Loxxx, Rooxooxoxxxo@x->Rooxooxoxxox, Rooxooxoxxxoo@x->Rooxoox, Rooxooxoxxxooo@x->Rooxooxox, Rooxox@o->Roxooxo, Rooxoxx@x->Lxxxx, Rooxoxxo@o->Rxxoo, Rooxoxxo@x->Rooxxoxox, Rooxxo@o->Rooxoo, Rooxxox@x->Rooxoxx, Rooxxoxoo@o->Rxxooo, Rooxxoxoo@x->Rooxxoxox, Rooxxoxox@x->Roxoxx, Rooxxoxoxo@o->Roxoxxoo, Rooxxoxoxo@x->Roxoxox, Rooxxx@x->Loxxx, Rooxxxo@x->Rooxxox, Rooxxxoo@x->Rooxoxx, Rooxxxooo@x->Rooxxoxox, Roxoo@o->Rxxooo, Roxooxoo@o->Rxxooo, Roxooxoox@x->Lxxxx, Roxooxooxo@x->Lxxxx, Roxooxooxoo@o->Rxxooo, Roxooxooxoox@x->Lxxxx, Roxooxooxooxo@o->Rxxoo, Roxooxooxooxo@x->Roxooxox, Roxooxoxo@o->Rxxoo, Roxooxoxox@o->Rxxxo, Roxooxoxox@x->Roxooxx, Roxooxoxx@x->Lxxxx, Roxooxoxxo@o->Rxxoo, Roxooxoxxox@x->Roxooxx, Roxooxoxxoxoo@o->Rxxooo, Roxooxoxxoxoox@o->Roxooxoxo, Roxooxoxxoxoox@x->Lxxxx, Roxooxoxxoxox@o->Rxxxo, Roxooxoxxoxox@x->Roxooxoxx, Roxooxx@x->Lxxxx, Roxooxxo@o->Rxxoo, Roxooxxox@x->Roxooxoxx, Roxooxxoxo@x->Roxooxoxox, Roxooxxoxoo@o->Rxxooo, Roxooxxoxoox@x->Lxxxx, Roxooxxoxooxo@o->Rxxoo, Roxooxxoxooxo@x->Roxooxoxxoxox, Roxoxo@o->Rooxoo, Roxoxox@o->Rxxxo, Roxoxox@x->Rooxoxx, Roxoxx@x->Rooxxx, Roxoxxo@x->Rooxxox, Roxoxxoo@o->Rxxooo, Roxoxxoo@x->Rooxoxx, Roxx@o->Rxxxo, Roxx@x->Lxxxx, Rxoooxo@o->Rxxoo, Rxoooxoxo@o->Rxxoo, Rxoooxoxox@o->Rxxxo, Rxoooxoxox@x->Rxoooxx, Rxoooxoxx@x->Lxxxx, Rxoooxoxxo@o->Rxxoo, Rxoooxoxxox@x->Rxoooxx, Rxoooxoxxoxoo@o->Rxxooo, Rxoooxoxxoxoox@o->Rxoooxoxo, Rxoooxoxxoxoox@x->Lxxxx, Rxoooxoxxoxox@o->Rxxxo, Rxoooxoxxoxox@x->Rxoooxoxx, Rxoooxx@x->Lxxxx, Rxoooxxo@o->Rxxoo, Rxoooxxox@x->Rxoooxoxx, Rxoooxxoxo@x->Rxoooxoxox, Rxoooxxoxoo@o->Rxxooo, Rxoooxxoxoox@x->Lxxxx, Rxoooxxoxooxo@o->Rxxoo, Rxoooxxoxooxo@x->Rxoooxoxxoxox, Rxooxoo@o->Rxxooo, Rxooxoox@x->Lxxxx, Rxooxooxo@o->Rxxoo, Rxooxooxoxo@o->Rxooxoo, Rxooxooxoxox@o->Rxxxo, Rxooxooxoxox@x->Rxooxoox, Rxooxooxoxxo@o->Rxooxoo, Rxooxooxoxxox@x->Rxooxoox, Rxooxooxoxxoxo@x->Rxooxooxox, Rxooxooxoxxoxoo@o->Rxxooo, Rxooxooxoxxoxoo@x->Rxooxooxox, Rxooxooxoxxx@x->Loxxx, Rxooxooxoxxxo@x->Rxooxooxoxxox, Rxooxooxoxxxoo@x->Rxooxoox, Rxooxooxoxxxooo@x->Rxooxooxox, Rxooxoxo@x->Rxoooxox, Rxooxoxoo@o->Rxxooo, Rxooxoxoox@x->Lxxxx, Rxooxoxooxo@x->Lxxxx, Rxooxoxooxoo@o->Rxxooo, Rxooxoxooxoox@o->Rxoooxo, Rxooxoxooxoox@x->Lxxxx, Rxooxoxx@x->Lxxxx, Rxooxoxxo@o->Rxxoo, Rxooxoxxo@x->Rxooxxoxox, Rxooxxo@o->Rxooxoo, Rxooxxox@x->Rxooxoxx, Rxooxxoxoo@o->Rxxooo, Rxooxxoxoo@x->Rxooxxoxox, Rxooxxoxoxoo@o->Rxxooo, Rxooxxoxoxoo@x->Rxooxoxx, Rxooxxoxoxox@o->Rxxxo, Rxooxxoxoxox@x->Rxooxoxx, Rxooxxoxoxx@x->Rxooxxx, Rxooxxoxoxxo@o->Rxooxxoxoxoo, Rxooxxoxoxxo@x->Rxooxxox, Rxooxxx@x->Loxxx, Rxooxxxo@x->Rxooxxox, Rxooxxxoo@x->Rxooxoxx, Rxooxxxooo@x->Rxooxxoxox, Rxoxoo@o->Rxxooo, Rxoxoo@x->Rxoxoxx, Rxoxox@o->Rxxxo, Rxoxoxx@x->Lxxxx, Rxoxoxxo@o->Rxxoo, Rxoxoxxo@x->Rxxox, Rxoxxo@o->Rxoxoo, Rxoxxox@x->Rxoxoxx, Rxoxxoxo@x->Rxxox, Rxoxxoxoo@o->Rxxooo, Rxoxxoxoo@x->Rxxox, Rxoxxx@x->Loxxx, Rxoxxxo@x->Rxoxxox, Rxoxxxoo@x->Rxoxoxx, Rxoxxxooo@x->Rxxox, Rxxoo@x->Lxxxx, Rxxooo@x->Lxxxx, Rxxox@o->Rxoxo, Rxxox@x->Rxoxx, Rxxx@x->Lxxxx, Rxxxo@o->Rxxoo, Rxxxo@x->Lxxxx
+353 nontrivial transitions in total
+result: success (time 58.71s)
+
+----- S=[1, 2, 3, 4]:[1, 2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[1, 2, 3] (normal)
+result: not found (state/record overflow, time 62.18s)
+
+----- S=[1, 2, 3, 4]:[1, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[1, 4] (normal)
+result: not found (state/record overflow, time 55.82s)
+
+----- S=[1, 2, 3, 4]:[2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[2, 4] (normal)
+result: not found (state/record overflow, time 57.78s)
+
+----- S=[1, 2, 3, 4]:[1, 2, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[1, 2, 4] (normal)
+result: not found (state/record overflow, time 81.74s)
+
+----- S=[1, 2, 3, 4]:[3, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[3, 4] (normal)
+result: not found (state/record overflow, time 65.83s)
+
+----- S=[1, 2, 3, 4]:[1, 3, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[1, 3, 4] (normal)
+result: not found (state/record overflow, time 89.80s)
+
+----- S=[1, 2, 3, 4]:[2, 3, 4] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3, 4] S_R=[2, 3, 4] (normal)
+result: not found (state/record overflow, time 92.42s)
+
+----- S=[1, 2, 3, 4] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2, 3, 4] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 87.22s)
+
+======================================================================
+total time: 3775.86s
+
+[successfully solved games]
+S=[1, 2], S=[1, 3]:[1, 2], S=[1, 3], S=[2, 3]:[1, 2], S=[2, 3], S=[1, 2, 3]:[1, 2], S=[1, 2, 3]:[1, 3], S=[1, 2, 3]:[2, 3], S=[1, 2, 4]:[1, 2], S=[2, 3, 4]:[1, 2], S=[1, 2, 3, 4]:[1, 2], S=[1, 2, 3, 4]:[1, 3], S=[1, 2, 3, 4]:[2, 3]

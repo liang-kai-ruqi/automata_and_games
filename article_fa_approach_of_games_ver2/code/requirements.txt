@@ -1,0 +1,4 @@
+numpy
+pillow
+pycgt
+z3-solver

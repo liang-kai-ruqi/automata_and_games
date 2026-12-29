@@ -1,0 +1,79 @@
+======================================================================
+Kotzig's nim outcome/SG DFA computation (game_dfa reproduction)
+======================================================================
+terminal SG: 0
+mode: SG(sg)
+universe: legal
+LONG_ONLY: True
+max(S) <= 3, each side at least 2 moves
+test suffix length: 12
+outcome/SG DFA max states: 5000
+proof DFA max states: None (no limit)
+max records: 20000000
+start time: 2026-12-01 18:48:45
+
+----- S=[1, 2] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 55.18s)
+
+----- S=[1, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 54.64s)
+
+----- S=[1, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 3] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 51.87s)
+
+----- S=[2, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 53.87s)
+
+----- S=[2, 3]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 61.54s)
+
+----- S=[2, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[2, 3] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 53.67s)
+
+----- S=[1, 2, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 59.07s)
+
+----- S=[1, 2, 3]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 70.53s)
+
+----- S=[1, 2, 3]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 67.43s)
+
+----- S=[1, 2, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2, 3] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 73.41s)
+
+======================================================================
+total time: 603.43s
+
+[successfully solved games]
+

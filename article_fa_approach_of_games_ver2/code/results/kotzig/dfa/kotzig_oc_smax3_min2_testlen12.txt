@@ -1,0 +1,142 @@
+======================================================================
+Kotzig's nim outcome/SG DFA computation (game_dfa reproduction)
+======================================================================
+terminal SG: 0
+mode: outcome(oc)
+universe: legal
+LONG_ONLY: True
+max(S) <= 3, each side at least 2 moves
+test suffix length: 12
+outcome/SG DFA max states: 5000
+proof DFA max states: None (no limit)
+max records: 20000000
+start time: 2026-12-01 17:38:00
+
+----- S=[1, 2] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2] (normal): charas=['M', 'x', 'o']
+states: 44
+equivalence class sizes (final states per SG): [17, 23]
+transitions: 87 (trivial 43, nontrivial 44)
+verified: True (search 10.63s + verify 0.01s)
+
+[all states]
+  SG=0: ['Moo', 'Moooooo', 'Moooooox', 'Mooooooxo', 'Mooooooxoo', 'Mooooooxoxo', 'Mooooooxoxoo', 'Mooooxox', 'Mooox', 'Moooxo', 'Moooxoxoo', 'Mooxoo', 'Mooxoxo', 'Moxo', 'Mxoo', 'Mxoox', 'Mxx']
+  SG=1: ['Mooo', 'Moooo', 'Mooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooxox', 'Moooox', 'Mooooxo', 'Mooooxoo', 'Mooooxoxo', 'Mooooxoxoo', 'Moooxoo', 'Moooxox', 'Moooxoxo', 'Moox', 'Mooxo', 'Mooxox', 'Mooxoxoo', 'Mox', 'Moxoo', 'Moxx', 'Mxo']
+  non-final: ['', 'M', 'Mo', 'Mx']
+
+[empty board (n = 1..23)]
+  value: ['P', 'N', 'P', 'N', 'N', 'N', 'P', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N', 'N']
+  states: ['M', 'Mo', 'Moo', 'Mooo', 'Moooo', 'Mooooo', 'Moooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo', 'Moooooooo', 'Mooooooooo', 'Mooooooo']
+  equivalence class period: (7, 3)
+  outcome/SG period: (7, 1)
+
+[nontrivial transitions]
+  Mooooo@x->Moxx, Mooooooo@x->Mox, Moooooooo@x->Moxx, Mooooooooo@o->Mooooooo, Mooooooooo@x->Mooox, Moooooox@x->Mxx, Mooooooxoo@o->Moooooox, Mooooooxoo@x->Moooooox, Mooooooxox@x->Moxx, Mooooooxoxo@x->Moooooox, Mooooooxoxoo@o->Mooooooxox, Mooooooxoxoo@x->Mooooooxox, Moooox@x->Moxx, Mooooxoo@o->Moooox, Mooooxoo@x->Moooox, Mooooxox@x->Mxx, Mooooxoxo@x->Moooox, Mooooxoxoo@o->Mooooxox, Mooooxoxoo@x->Mooooxox, Mooox@x->Mxx, Moooxoo@o->Mooox, Moooxoo@x->Mooox, Moooxox@x->Moxx, Moooxoxo@x->Mooox, Moooxoxoo@o->Moooxox, Moooxoxoo@x->Moooxox, Moox@x->Moxx, Mooxoo@o->Moox, Mooxoo@x->Moox, Mooxox@x->Moxx, Mooxoxo@x->Moox, Mooxoxoo@o->Mooxox, Mooxoxoo@x->Mooxox, Moxo@x->Mxoox, Moxoo@o->Mox, Moxoo@x->Mox, Moxx@o->Moxx, Moxx@x->Moxx, Mxo@x->Mox, Mxoo@o->Mxoox, Mxoox@o->Mxo, Mxoox@x->Mxx, Mxx@o->Mxx, Mxx@x->Mxx
+44 nontrivial transitions in total
+result: success (time 10.64s)
+
+----- S=[1, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 3] S_R=[1, 2] (normal)
+states: 171
+equivalence class sizes (final states per SG): [62, 94]
+transitions: 342 (trivial 170, nontrivial 172)
+verified: True (search 33.28s + verify 0.07s)
+
+[all states]
+  SG=0: ['Looooox', 'Loooooxo', 'Loox', 'Looxx', 'Loxo', 'Loxooo', 'Loxooooo', 'Loxooooxo', 'Loxoooxx', 'Loxoooxxoxo', 'Loxoxo', 'Loxoxooo', 'Loxoxoooo', 'Loxoxooxo', 'Loxoxooxooo', 'Loxoxoxx', 'Loxoxoxxo', 'Loxoxoxxoo', 'Loxoxoxxoxo', 'Loxoxoxxoxooo', 'Loxoxoxxoxooxo', 'Lxoooo', 'Lxoooooo', 'Lxooooox', 'Lxoooooxo', 'Lxoooooxooo', 'Lxoooox', 'Lxooooxo', 'Lxooox', 'Lxoooxx', 'Lxxoo', 'Lxxoxo', 'Lxxoxooo', 'Lxxx', 'Roooooooxoo', 'Roooox', 'Rooooxoox', 'Roooxoo', 'Roooxoooxxox', 'Roooxoox', 'Roooxooxoo', 'Roooxooxoox', 'Roox', 'Rooxoo', 'Rooxoox', 'Rooxooxox', 'Rooxooxoxoo', 'Rooxooxoxxo', 'Rooxooxoxxoox', 'Rooxooxoxxox', 'Rooxooxoxxoxoo', 'Rooxooxoxxoxoox', 'Rooxooxoxxoxooxo', 'Rooxxoox', 'Rooxxox', 'Rooxxoxoo', 'Rooxxoxoox', 'Roxxo', 'Roxxox', 'Rxoo', 'Rxoox', 'Rxooxo']
+  SG=1: ['Looo', 'Loooo', 'Looooo', 'Loxoo', 'Loxoooo', 'Loxoooox', 'Loxooox', 'Loxoooxxo', 'Loxoooxxox', 'Loxoox', 'Loxooxo', 'Loxooxoo', 'Loxooxoox', 'Loxooxooxo', 'Loxox', 'Loxoxoo', 'Loxoxoox', 'Loxoxooxoo', 'Loxoxooxoox', 'Loxoxooxooxo', 'Loxoxox', 'Loxoxoxxox', 'Loxoxoxxoxoo', 'Loxoxoxxoxoox', 'Loxx', 'Lxoo', 'Lxooo', 'Lxooooo', 'Lxooooooo', 'Lxoooooxoo', 'Lxoooooxoooo', 'Lxoooooxoox', 'Lxoooooxooxo', 'Lxoooxxo', 'Lxoooxxoo', 'Lxoox', 'Lxooxo', 'Lxooxoo', 'Lxooxooo', 'Lxooxoox', 'Lxooxooxo', 'Lxxo', 'Lxxox', 'Lxxoxoo', 'Lxxoxoox', 'Lxxoxooxo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Rooooooox', 'Roooooooxo', 'Rooooxo', 'Rooooxoo', 'Rooooxooo', 'Rooooxoooo', 'Rooooxooxo', 'Rooox', 'Roooxo', 'Roooxooo', 'Roooxoooo', 'Roooxooooo', 'Roooxooox', 'Roooxoooxx', 'Roooxoooxxo', 'Roooxoooxxoxo', 'Roooxooxo', 'Roooxooxooo', 'Roooxooxooxo', 'Rooxo', 'Rooxooo', 'Rooxoooo', 'Rooxooooo', 'Rooxoooooo', 'Rooxooxo', 'Rooxooxoxo', 'Rooxooxoxooo', 'Rooxooxoxoooo', 'Rooxooxoxx', 'Rooxooxoxxoo', 'Rooxooxoxxoxo', 'Rooxooxoxxoxooo', 'Rooxx', 'Rooxxo', 'Rooxxoo', 'Rooxxoxo', 'Rooxxoxooo', 'Rooxxoxooxo', 'Roxx', 'Roxxoo', 'Roxxoxo', 'Rxooo', 'Rxox']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Lox', 'Lx', 'Lxo', 'Lxx', 'R', 'Ro', 'Roo', 'Rox', 'Rx', 'Rxo', 'Rxx']
+
+[empty board (n = 1..21)]
+  value: ['P', 'N', 'R', 'N', 'N', 'N', 'N', 'R', 'N', 'N', 'N', 'N', 'R', 'N', 'N', 'N', 'N', 'R', 'N', 'N', 'N']
+  L states: ['L', 'Lo', 'Loo', 'Looo', 'Loooo', 'Looooo', 'Lxooooo', 'Lxoooooo', 'Lxooooooo', 'Loooo', 'Looooo', 'Lxooooo', 'Lxoooooo', 'Lxooooooo', 'Loooo', 'Looooo', 'Lxooooo', 'Lxoooooo', 'Lxooooooo', 'Loooo', 'Looooo']
+  L equivalence class period: (4, 5)
+  L outcome/SG period: (1, 5)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Rooxooooo', 'Rooxoooooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Rooxooooo', 'Rooxoooooo', 'Rooooo', 'Roooooo', 'Rooooooo', 'Rooxooooo', 'Rooxoooooo', 'Rooooo']
+  R equivalence class period: (5, 5)
+  R outcome/SG period: (1, 1)
+
+[nontrivial transitions]
+  Looo@x->Lxoox, Loooo@x->Lxooox, Looooo@o->Lxooooo, Looooox@x->Lxoooxx, Loooooxo@o->Looo, Loooooxo@x->Lxxx, Loox@o->Looxx, Looxx@o->Lxxo, Looxx@x->Lxxx, Loxooooo@o->Loxooooo, Loxooooo@x->Loxooox, Loxoooox@x->Loxx, Loxooooxo@o->Loxooxoo, Loxooooxo@x->Loox, Loxooox@o->Loxoooxx, Loxoooxx@x->Lxxx, Loxoooxxo@o->Loxooooo, Loxoooxxox@x->Loxx, Loxoooxxoxo@o->Loxoxooxoo, Loxoooxxoxo@x->Loxooox, Loxoox@x->Loxx, Loxooxo@x->Lxxox, Loxooxoo@o->Loxooo, Loxooxoox@x->Loxx, Loxooxooxo@o->Loxoxooxoo, Loxooxooxo@x->Loxoooox, Loxox@x->Loxx, Loxoxooo@x->Loxooox, Loxoxoooo@o->Loxooooo, Loxoxoooo@x->Loxox, Loxoxoox@x->Loxx, Loxoxooxo@x->Loxox, Loxoxooxooo@o->Loxoooxxo, Loxoxooxooo@x->Loxooox, Loxoxooxoox@x->Loxx, Loxoxooxooxo@o->Loxoxooxoo, Loxoxooxooxo@x->Loxoooxxox, Loxoxox@o->Loxoxoxx, Loxoxoxx@x->Lxxx, Loxoxoxxoo@o->Loxoxoxxoo, Loxoxoxxoo@x->Loxoxox, Loxoxoxxox@x->Loxx, Loxoxoxxoxo@x->Loxoxox, Loxoxoxxoxooo@o->Loxoxoxxo, Loxoxoxxoxooo@x->Loxoxox, Loxoxoxxoxoox@x->Loxx, Loxoxoxxoxooxo@o->Loxoxoxxoxoo, Loxoxoxxoxooxo@x->Loxoxoxxox, Loxx@o->Loxx, Loxx@x->Loxx, Lxo@x->Lxxx, Lxoooooo@x->Loox, Lxooooooo@o->Loooo, Lxooooooo@x->Lxooox, Lxooooox@x->Lxoooxx, Lxoooooxo@x->Lxxx, Lxoooooxooo@x->Loox, Lxoooooxoooo@o->Lxxoo, Lxoooooxoooo@x->Lxooooox, Lxoooooxoox@x->Loxx, Lxoooooxooxo@o->Lxxoxoo, Lxoooooxooxo@x->Lxooooox, Lxoooox@x->Looxx, Lxooooxo@o->Lxoo, Lxooooxo@x->Lxxx, Lxooox@o->Lxoooxx, Lxoooxx@x->Lxxx, Lxoooxxo@x->Lxoox, Lxoooxxoo@o->Lxoooxxoo, Lxoooxxoo@x->Lxooox, Lxoox@x->Loxx, Lxooxo@x->Lxooox, Lxooxooo@o->Lxoooxxo, Lxooxooo@x->Lxooox, Lxooxoox@x->Loxx, Lxooxooxo@o->Lxooxoo, Lxooxooxo@x->Lxoox, Lxxoo@o->Lxxoo, Lxxoo@x->Loox, Lxxox@x->Loxx, Lxxoxo@x->Loox, Lxxoxooo@o->Lxxo, Lxxoxooo@x->Loox, Lxxoxoox@x->Loxx, Lxxoxooxo@o->Lxxoxoo, Lxxoxooxo@x->Lxxox, Lxxx@o->Lxxx, Lxxx@x->Lxxx, Rooooo@x->Rxox, Roooooo@x->Rxox, Rooooooo@o->Rooxooooo, Rooooooox@x->Roxx, Roooooooxo@x->Loxx, Roooooooxoo@o->Roooooo, Roooooooxoo@x->Roxxox, Roooox@x->Rooxx, Rooooxo@x->Loxx, Rooooxooo@x->Roooxooox, Rooooxoooo@o->Roooxooooo, Rooooxoooo@x->Roooox, Rooooxoox@x->Lxxx, Rooooxooxo@o->Roooxooxoo, Rooooxooxo@x->Roooox, Rooox@x->Roxx, Roooxo@x->Loxx, Roooxoooo@x->Rooox, Roooxooooo@o->Roooxooooo, Roooxooooo@x->Roooxooox, Roooxooox@o->Roooxoooxx, Roooxoooxx@x->Loxx, Roooxoooxxo@o->Roooxooooo, Roooxoooxxox@x->Lxxx, Roooxoooxxoxo@o->Roooxooxoo, Roooxoooxxoxo@x->Roooxooox, Roooxoox@x->Lxxx, Roooxooxo@x->Rooox, Roooxooxooo@o->Roooxoooxxo, Roooxooxooo@x->Roooxooox, Roooxooxoox@x->Lxxx, Roooxooxooxo@o->Roooxooxoo, Roooxooxooxo@x->Roooxoooxxox, Rooxo@x->Loxx, Rooxooo@x->Rxox, Rooxoooo@x->Roox, Rooxooooo@x->Rooox, Rooxoooooo@o->Rooooo, Rooxoooooo@x->Roooxooox, Rooxoox@x->Lxxx, Rooxooxo@o->Rxoo, Rooxooxoxo@x->Loxx, Rooxooxoxoo@x->Rooxoox, Rooxooxoxooo@x->Rxox, Rooxooxoxoooo@o->Roxxoo, Rooxooxoxoooo@x->Rooxooxox, Rooxooxoxx@x->Loxx, Rooxooxoxxoo@o->Rooxooxoxxoo, Rooxooxoxxoox@o->Rooxooxoxx, Rooxooxoxxoox@x->Rooxooxoxx, Rooxooxoxxox@x->Lxxx, Rooxooxoxxoxo@x->Rooxooxoxxoox, Rooxooxoxxoxooo@o->Rooxooxoxxo, Rooxooxoxxoxooo@x->Rooxooxoxxoox, Rooxooxoxxoxoox@x->Lxxx, Rooxooxoxxoxooxo@o->Rooxooxoxxoxoo, Rooxooxoxxoxooxo@x->Rooxooxoxxox, Rooxx@x->Loxx, Rooxxoo@o->Rooxxoo, Rooxxoox@o->Rooxx, Rooxxoox@x->Rooxx, Rooxxox@x->Lxxx, Rooxxoxo@x->Rooxxoox, Rooxxoxooo@o->Rooxxo, Rooxxoxooo@x->Rooxxoox, Rooxxoxoox@x->Lxxx, Rooxxoxooxo@o->Rooxxoxoo, Rooxxoxooxo@x->Rooxxox, Rox@o->Roxx, Roxx@x->Loxx, Roxxoo@o->Roxxoo, Roxxoo@x->Rxox, Roxxox@x->Lxxx, Roxxoxo@o->Rxoo, Roxxoxo@x->Rxox, Rxooo@o->Roxxo, Rxooo@x->Rxox, Rxoox@x->Lxxx, Rxooxo@o->Rxoo, Rxooxo@x->Roxxox, Rxox@o->Roxx, Rxox@x->Roxx, Rxx@o->Lxxx, Rxx@x->Lxxx
+172 nontrivial transitions in total
+result: success (time 33.35s)
+
+----- S=[1, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 3] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 49.63s)
+
+----- S=[2, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3] S_R=[1, 2] (normal)
+result: not found (state/record overflow, time 51.13s)
+
+----- S=[2, 3]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[2, 3] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 59.75s)
+
+----- S=[2, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[2, 3] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 52.50s)
+
+----- S=[1, 2, 3]:[1, 2] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[1, 2] (normal)
+states: 63
+equivalence class sizes (final states per SG): [25, 23]
+transitions: 126 (trivial 62, nontrivial 64)
+verified: True (search 8.59s + verify 0.03s)
+
+[all states]
+  SG=0: ['Loxo', 'Lxooox', 'Lxoooxx', 'Lxoxo', 'Lxxoo', 'Lxxoox', 'Lxxooxx', 'Lxxx', 'Roooo', 'Roooox', 'Rooox', 'Roox', 'Rooxoo', 'Rooxooo', 'Rooxooox', 'Rooxoooxo', 'Rooxoooxxo', 'Rooxoooxxoo', 'Rooxox', 'Rooxoxo', 'Rooxxoo', 'Rooxxoox', 'Roxo', 'Roxox', 'Roxxo']
+  SG=1: ['Loox', 'Looxo', 'Looxox', 'Loxx', 'Lxoo', 'Lxooo', 'Lxoooxo', 'Lxoooxxo', 'Lxoooxxoo', 'Lxox', 'Lxxo', 'Lxxooxo', 'Rooo', 'Rooooxo', 'Rooxo', 'Rooxoooxx', 'Rooxx', 'Rooxxo', 'Rooxxooxo', 'Roxoxo', 'Roxx', 'Roxxoo', 'Rxox']
+  non-final: ['', 'L', 'Lo', 'Loo', 'Lox', 'Lx', 'Lxo', 'Lxx', 'R', 'Ro', 'Roo', 'Rox', 'Rx', 'Rxo', 'Rxx']
+
+[empty board (n = 1..18)]
+  value: ['P', 'N', 'P', 'N', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L']
+  L states: ['L', 'Lo', 'Loo', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx', 'Loxx']
+  L equivalence class period: (3, 1)
+  L outcome/SG period: (3, 1)
+  R states: ['R', 'Ro', 'Roo', 'Rooo', 'Roooo', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx', 'Lxxx']
+  R equivalence class period: (5, 1)
+  R outcome/SG period: (4, 1)
+
+[nontrivial transitions]
+  Loo@o->Loxx, Loox@x->Loxx, Looxo@o->Loxx, Looxox@o->Loxo, Looxox@x->Loxx, Loxo@o->Loxx, Loxo@x->Loox, Loxx@o->Loxx, Loxx@x->Loxx, Lxoo@x->Loxx, Lxooo@o->Loxx, Lxoooxo@o->Lxoo, Lxoooxo@x->Lxoo, Lxoooxx@x->Lxxx, Lxoooxxo@x->Lxoo, Lxoooxxoo@o->Lxooo, Lxoooxxoo@x->Lxooox, Lxox@x->Loxx, Lxoxo@o->Loxx, Lxoxo@x->Lxxoox, Lxxo@x->Lxox, Lxxoo@o->Lxoxo, Lxxooxo@o->Lxox, Lxxooxo@x->Lxox, Lxxooxx@o->Lxxo, Lxxooxx@x->Lxxx, Lxxx@o->Lxxx, Lxxx@x->Lxxx, Roooo@o->Lxxx, Roooox@x->Lxxx, Rooooxo@o->Lxxx, Rooooxo@x->Rooox, Rooox@o->Roooo, Rooox@x->Lxxx, Rooxoo@x->Lxxx, Rooxooo@o->Lxxx, Rooxoooxo@o->Rooxoo, Rooxoooxo@x->Rooxoo, Rooxoooxx@x->Loxx, Rooxoooxxo@x->Rooxoo, Rooxoooxxoo@o->Rooxooo, Rooxoooxxoo@x->Rooxooox, Rooxox@x->Lxxx, Rooxoxo@o->Lxxx, Rooxoxo@x->Rooxxoox, Rooxx@x->Loxx, Rooxxo@x->Rooxox, Rooxxoo@o->Rooxoxo, Rooxxoox@x->Rooxx, Rooxxooxo@o->Rooxox, Rooxxooxo@x->Rooxox, Roxo@o->Roxox, Roxox@x->Lxxx, Roxoxo@o->Lxxx, Roxoxo@x->Rxox, Roxx@x->Loxx, Roxxo@x->Roxox, Roxxoo@o->Roxoxo, Roxxoo@x->Rxox, Rxo@o->Lxxx, Rxox@o->Roxo, Rxox@x->Roxx, Rxx@o->Lxxx, Rxx@x->Lxxx
+64 nontrivial transitions in total
+result: success (time 8.62s)
+
+----- S=[1, 2, 3]:[1, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[1, 3] (normal)
+result: not found (state/record overflow, time 60.03s)
+
+----- S=[1, 2, 3]:[2, 3] -----
+
+======================================================================
+Game: partizan Kotzig's nim S_L=[1, 2, 3] S_R=[2, 3] (normal)
+result: not found (state/record overflow, time 61.97s)
+
+----- S=[1, 2, 3] -----
+
+======================================================================
+Game: Kotzig's nim S=[1, 2, 3] (normal): charas=['M', 'x', 'o']
+result: not found (state/record overflow, time 71.12s)
+
+======================================================================
+total time: 468.51s
+
+[successfully solved games]
+S=[1, 2], S=[1, 3]:[1, 2], S=[1, 2, 3]:[1, 2]
